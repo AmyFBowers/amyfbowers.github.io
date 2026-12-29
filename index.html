@@ -158,6 +158,18 @@
       background: var(--gold-light);
     }
 
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .project-links .button {
+      font-size: 0.9rem;
+      padding: 9px 16px;
+    }
+
     /* General sections */
 
     section {
@@ -599,7 +611,10 @@
             <p>
               <strong>Project type:</strong> Fictional business simulation
             </p>
-            <p><a href="pinecrest.html">Read the case study</a> · <a href="pinecrest-workbench/">Try the interactive workbench</a></p>
+            <div class="project-links">
+              <a class="button" href="pinecrest.html">Read the Case Study</a>
+              <a class="button" href="pinecrest-workbench/">Try the Interactive Workbench</a>
+            </div>
           </article>
 
           <article class="card">
