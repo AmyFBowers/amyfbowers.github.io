@@ -50,12 +50,65 @@
     th,td{padding:12px 14px;border:1px solid var(--border);vertical-align:top}
     tr:nth-child(even) td{background:#faf9f6}
     .pill{display:inline-block;background:#f1eee5;color:#6e592f;border:1px solid #e3d7b9;border-radius:3px;padding:4px 9px;font-size:.78rem;font-weight:700}
+    .exhibit{background:#fff;border:1px solid var(--border);border-radius:5px;padding:25px;margin:26px 0 34px;box-shadow:0 8px 24px rgba(20,40,61,.045)}
+    .exhibit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:10px}
+    .exhibit-head h3{color:var(--navy);font-size:1.3rem;line-height:1.3}
+    .source-page{color:var(--muted);font-size:.78rem;white-space:nowrap}
+    .exhibit-copy{color:var(--muted);max-width:850px;margin-bottom:20px}
+    .audit-board{display:grid;grid-template-columns:.8fr 1.4fr;gap:14px}
+    .audit-primary{background:var(--navy);color:#fff;padding:24px;border-radius:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .audit-kicker{color:var(--gold-light);font-size:.72rem;letter-spacing:1.3px;text-transform:uppercase;font-weight:700}
+    .audit-primary strong{font-size:3.6rem;line-height:1.1;margin:10px 0 2px;color:var(--gold-light)}
+    .audit-primary b{font-size:1.05rem;margin-bottom:8px}
+    .audit-primary span:last-child{font-size:.88rem;color:#e5ebef}
+    .audit-list{border:1px solid var(--border);border-radius:4px}
+    .audit-list>div{display:grid;grid-template-columns:65px 1fr;column-gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);align-items:center}
+    .audit-list>div:last-child{border-bottom:0}
+    .audit-list b{color:var(--navy);font-size:.93rem}
+    .audit-list small{grid-column:2;color:var(--muted);font-size:.82rem}
+    .priority{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:4px 6px;border-radius:3px;text-align:center}
+    .priority.high{background:#f4e9e4;color:#8b4933}.priority.medium{background:#f1eee5;color:#755f31}
+    .exhibit-note{color:var(--muted);font-size:.78rem;margin-top:12px;font-style:italic}
+    .calendar-board{border:1px solid #d8dce0;border-radius:4px;overflow:hidden}
+    .calendar-title{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .calendar-title span{font-size:1rem;font-weight:700;letter-spacing:1.1px}.calendar-title b{font-size:.75rem;color:var(--gold-light);letter-spacing:.8px}
+    .calendar-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .phase{padding:17px 14px;border-right:1px solid var(--border);min-height:205px}
+    .phase:last-child{border-right:0}
+    .phase>span{display:block;color:#927844;font-size:.68rem;letter-spacing:1px;font-weight:700}
+    .phase b{display:block;color:var(--navy);font-size:1rem;margin:7px 0 3px;line-height:1.25}
+    .phase small{display:block;color:var(--muted);font-size:.68rem;font-weight:700}
+    .phase p{font-size:.82rem;line-height:1.5;margin:12px 0;color:var(--text)}
+    .phase em{display:block;font-size:.74rem;color:#755f31;font-style:normal;font-weight:700}
+    .calendar-foot{background:#f1eee5;padding:10px 14px;color:#5f5848;font-size:.75rem}
+    .newsletter{max-width:760px;margin:0 auto;border:1px solid #dedbd2;background:#fffdf8;box-shadow:0 5px 20px rgba(20,40,61,.08)}
+    .newsletter-brand{text-align:center;padding:20px 18px 13px;color:var(--navy);font-family:Georgia,serif;font-size:1.65rem;font-weight:700;letter-spacing:2px}
+    .newsletter-brand small{display:block;font-family:Arial,sans-serif;font-size:.64rem;letter-spacing:2px;margin-top:3px}
+    .newsletter-brand span{display:block;font-family:Arial,sans-serif;color:#927844;font-size:.6rem;letter-spacing:1.1px;margin-top:9px}
+    .newsletter-banner{background:linear-gradient(110deg,#e9e5d8,#c9d0cb);padding:30px 28px;min-height:155px;display:flex;align-items:center}
+    .newsletter-banner>div{max-width:560px}
+    .newsletter-banner small{color:#56645e;font-size:.65rem;font-weight:700;letter-spacing:1.3px}
+    .newsletter-banner h4{font-family:Georgia,serif;color:var(--navy);font-size:1.9rem;line-height:1.1;margin:8px 0}
+    .newsletter-banner p{color:#33443e;font-family:Georgia,serif;font-style:italic}
+    .newsletter-body{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;padding:20px 24px}
+    .newsletter-story p{font-family:Georgia,serif;font-size:.83rem;line-height:1.6;color:#3d4549;margin-bottom:12px}
+    .newsletter-story .newsletter-link{color:#927844;font-family:Arial,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.5px}
+    .newsletter-body aside{background:var(--navy);color:#fff;padding:17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .newsletter-body aside small{font-size:.62rem;color:var(--gold-light);letter-spacing:1px;margin-bottom:12px}
+    .newsletter-body aside b{font-family:Georgia,serif;font-size:1.2rem;line-height:1.2}
+    .newsletter-body aside span{font-size:.72rem;color:#e3e8ed;margin-top:6px}
+    .newsletter-body aside strong{font-size:.66rem;color:var(--gold-light);margin-top:15px}
+    .newsletter-question{border-top:1px solid var(--border);margin:0 24px;padding:15px 0}
+    .newsletter-question b{font-size:.68rem;color:#927844;letter-spacing:1px}
+    .newsletter-question p{font-family:Georgia,serif;font-style:italic;font-size:1rem;color:var(--navy);margin:6px 0}
+    .newsletter-question small{font-size:.62rem;color:var(--muted);letter-spacing:1px}
+    .newsletter-footer{text-align:center;background:#f1eee5;padding:10px;font-size:.62rem;color:#6b6a62}
     .future{border:1px dashed #b9b4a8;background:#fff;padding:18px 20px;border-radius:4px}
     .future h3{color:var(--navy);margin-bottom:8px}
     .button{display:inline-block;background:var(--gold);color:var(--navy-dark);font-weight:700;padding:11px 20px;border-radius:3px;margin:8px 10px 0 0}
     .button:hover{background:var(--gold-light)}
     footer{background:var(--navy-dark);color:#dce2e8;text-align:center;padding:22px;font-size:.85rem}
-    @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:1fr}.step{min-height:0}.grid{grid-template-columns:1fr}nav{padding:14px 0;align-items:flex-start;flex-direction:column}.hero{padding:52px 0}}
+    @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:1fr}.step{min-height:0}.grid{grid-template-columns:1fr}.audit-board{grid-template-columns:1fr}.calendar-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.phase:nth-child(2){border-right:0}.phase:nth-child(-n+2){border-bottom:1px solid var(--border)}.newsletter-body{grid-template-columns:1fr}.exhibit-head{align-items:flex-start;flex-direction:column}nav{padding:14px 0;align-items:flex-start;flex-direction:column}.hero{padding:52px 0}}
   </style>
 </head>
 <body>
@@ -174,6 +227,60 @@
       <article class="card"><div class="tag">Email design</div><h3>Sample Inner Circle newsletter</h3><p>A proposed monthly newsletter layout combining an editorial feature, reflection prompt, book recommendation, and reader invitation.</p></article>
     </div>
     <div class="callout"><strong>Review boundary:</strong> Sample copy was written in the author's voice and required Gary's review of personal and factual claims, links, contact details, and publication arrangements before use.</div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="tag">Selected work from the submitted capstone</div>
+    <h2 class="heading">Inside the strategy: selected project exhibits</h2>
+    <p class="intro">These visual summaries highlight evidence and planning artifacts from the original 51-page submission. They are portfolio-ready redraws of selected material, with the source page references retained for context.</p>
+
+    <article class="exhibit">
+      <div class="exhibit-head"><div><span class="tag">Exhibit 01 · Website audit</span><h3>Prioritizing the highest-friction issues</h3></div><span class="source-page">Source: capstone p. 5</span></div>
+      <p class="exhibit-copy">The technical review identified several issues that could interrupt the reader journey. The recommended sequence put the broken blog path and its internal links first, followed by mobile performance and page-level improvements.</p>
+      <div class="audit-board">
+        <div class="audit-primary"><span class="audit-kicker">Highest-priority finding</span><strong>47</strong><b>“View More” links</b><span>Pointed to the broken /blog/ page, creating dead ends for visitors.</span></div>
+        <div class="audit-list">
+          <div><span class="priority high">High</span><b>Restore the blog index</b><small>Repair the destination and retest all 47 links.</small></div>
+          <div><span class="priority high">High</span><b>Improve key book paths</b><small>Verify title details, descriptions, covers, and retailer links.</small></div>
+          <div><span class="priority medium">Medium</span><b>Strengthen search presentation</b><small>Add accurate page descriptions and review canonical settings.</small></div>
+          <div><span class="priority medium">Medium</span><b>Improve image accessibility</b><small>Add meaningful alt text to informative images.</small></div>
+        </div>
+      </div>
+      <div class="exhibit-note">A point-in-time technical review, not a measurement of traffic, rankings, or lost sales.</div>
+    </article>
+
+    <article class="exhibit">
+      <div class="exhibit-head"><div><span class="tag">Exhibit 02 · Campaign calendar</span><h3>Turning strategy into a year of coordinated activity</h3></div><span class="source-page">Source: capstone pp. 23–27</span></div>
+      <p class="exhibit-copy">The calendar connected monthly editorial themes to channel actions, key dates, and practical milestones. It was designed to be adjusted to confirmed publication details and Gary’s available time.</p>
+      <div class="calendar-board">
+        <div class="calendar-title"><span>12-MONTH CAMPAIGN CALENDAR</span><b>DEC 2026 — NOV 2027</b></div>
+        <div class="calendar-phases">
+          <div class="phase"><span>PHASE 01</span><b>Foundation & launch</b><small>DEC 2026 — FEB 2027</small><p>Repair priority website paths, verify book information, test signup and delivery, and prepare release activity.</p><em>Brain Debt · Jan 5, 2027*</em></div>
+          <div class="phase"><span>PHASE 02</span><b>Authority & reach</b><small>MAR — JUN 2027</small><p>Build content around identity, purpose, mentorship, retirement, and connection; review progress midyear.</p><em>Verified Life · April 2027*</em></div>
+          <div class="phase"><span>PHASE 03</span><b>Compounding growth</b><small>JUL — SEP 2027</small><p>Repurpose stronger content, improve book discovery, and develop reader relationships.</p><em>Review content & reader paths</em></div>
+          <div class="phase"><span>PHASE 04</span><b>Discovery & review</b><small>OCT — NOV 2027</small><p>Strengthen book-choice guidance, seasonal discovery, and year-end measurement.</p><em>12-month performance review</em></div>
+        </div>
+        <div class="calendar-foot">*Publication dates were planning assumptions and required confirmation before promotion.</div>
+      </div>
+    </article>
+
+    <article class="exhibit">
+      <div class="exhibit-head"><div><span class="tag">Exhibit 03 · Email creative</span><h3>Sample Inner Circle newsletter</h3></div><span class="source-page">Source: capstone p. 37</span></div>
+      <p class="exhibit-copy">The proposed monthly newsletter paired an editorial feature with a reflection prompt and a relevant book recommendation—giving readers a useful experience while creating a natural next step.</p>
+      <div class="newsletter">
+        <div class="newsletter-brand">THE INNER CIRCLE <small>IDEAS FOR A MORE INTENTIONAL LIFE</small><span>A MONTHLY NOTE FROM GARY L. FRETWELL · [MONTH YEAR]</span></div>
+        <div class="newsletter-banner"><div><small>IDENTITY · PURPOSE · LIFE AFTER WORK</small><h4>Who Are You Without Your Job Title?</h4><p>A new chapter begins when we discover that our identity is bigger than the work we once did.</p></div></div>
+        <div class="newsletter-body">
+          <div class="newsletter-story"><p>For more than forty years, whenever someone asked me, “What do you do?”, I had an easy answer. My title, my calendar, and my work said it for me. Then I stepped back from full-time leadership, and that automatic answer disappeared.</p><p class="newsletter-link">CONTINUE READING THE FULL ARTICLE →</p></div>
+          <aside><small>FROM MY BOOKSHELF</small><b>EMBRACING RETIREMENT</b><span>Discovering Your Fulfilling Second Act</span><strong>EXPLORE THE BOOK →</strong></aside>
+        </div>
+        <div class="newsletter-question"><b>SOMETHING TO EXPLORE</b><p>What parts of yourself would you like to rediscover, develop, or make room for in this next chapter?</p><small>UNTIL NEXT MONTH, GARY</small></div>
+        <div class="newsletter-footer">You are receiving this message because you chose to join The Inner Circle. · Manage preferences · Unsubscribe</div>
+      </div>
+      <div class="exhibit-note">Conceptual portfolio rendering of the submitted newsletter mockup; not a sent email or live subscription campaign.</div>
+    </article>
   </div>
 </section>
 
