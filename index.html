@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amy Bowers — Business, marketing, and technology portfolio.">
+  <title>Amy Bowers | Business, Marketing & Technology</title>
+
+  <style>
+    :root {
+      --navy: #172d46;
+      --navy-light: #263f5b;
+      --gold: #b69a62;
+      --cream: #f7f6f2;
+      --white: #ffffff;
+      --text: #354252;
+      --muted: #687586;
+      --border: #e5e5e0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navigation {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: .02em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: .9rem;
+      color: var(--text);
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 105px 0 100px;
+    }
+
+    .eyebrow {
+      color: #d5bd88;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      max-width: 790px;
+      font-size: clamp(2.4rem, 6vw, 4.3rem);
+      line-height: 1.12;
+      margin: 20px 0;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #e1e6ec;
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+
+    .button:hover { background: #d0b77e; }
+
+    section { padding: 75px 0; }
+
+    .section-heading {
+      color: var(--navy);
+      font-size: 2rem;
+      margin: 0 0 12px;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      color: var(--muted);
+      margin: 0 0 35px;
+    }
+
+    .about { background: var(--cream); }
+
+    .about-copy {
+      max-width: 850px;
+      font-size: 1.05rem;
+    }
+
+    .focus-grid, .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .focus-card, .project-card {
+      border: 1px solid var(--border);
+      padding: 25px;
+      background: var(--white);
+      border-radius: 4px;
+    }
+
+    .focus-card h3, .project-card h3 {
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    .focus-card p, .project-card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .project-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .project-label {
+      color: #927641;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .skills { background: var(--cream); }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .skill-list span {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 3px;
+      color: var(--navy);
+      font-size: .9rem;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact h2 { color: var(--white); }
+
+    .contact p {
+      color: #e1e6ec;
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    footer {
+      background: #102238;
+      color: #cbd3dc;
+      padding: 22px 0;
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 700px) {
+      .navigation {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px 0;
+      }
+
+      nav { gap: 13px; }
+
+      .hero { padding: 75px 0; }
+
+      .focus-grid, .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navigation">
+    <a class="brand" href="#home">Amy Bowers</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#focus">Areas of Focus</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Business • Marketing • Technology</div>
+      <h1>Connecting business strategy, marketing, and technology.</h1>
+      <p>
+        I explore practical ways to improve business processes,
+        strengthen customer relationships, and help organizations
+        make better use of their data, systems, and technology.
+      </p>
+      <a class="button" href="#projects">Explore My Work</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-heading">About Me</h2>
+      <div class="about-copy">
+        <p>
+          I'm Amy Bowers, a business and marketing professional
+          with a background in business administration and digital
+          marketing. My interests sit at the intersection of
+          business operations, marketing strategy, customer
+          relationships, and technology.
+        </p>
+        <p>
+          I enjoy the analytical and operational side of marketing:
+          organizing information, improving workflows, evaluating
+          performance, and finding practical ways to make business
+          systems work better.
+        </p>
+        <p>
+          My portfolio features applied projects that demonstrate
+          how business thinking, data, and technology can come
+          together to solve recognizable organizational problems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="container">
+      <h2 class="section-heading">Areas of Focus</h2>
+      <p class="section-intro">
+        A broad business foundation supported by growing technical
+        and analytical capabilities.
+      </p>
+
+      <div class="focus-grid">
+        <article class="focus-card">
+          <h3>Business & Operations</h3>
+          <p>
+            Process improvement, business administration,
+            operational efficiency, project coordination,
+            and practical problem-solving.
+          </p>
+        </article>
+
+        <article class="focus-card">
+          <h3>Marketing & Customers</h3>
+          <p>
+            Marketing strategy, campaign operations, CRM,
+            customer data management, segmentation,
+            and performance measurement.
+          </p>
+        </article>
+
+        <article class="focus-card">
+          <h3>Technology & AI</h3>
+          <p>
+            Marketing technology, automation, analytics,
+            systems integration, dashboards, and
+            AI-assisted business processes.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="projects">
+    <div class="container">
+      <h2 class="section-heading">Selected Projects</h2>
+      <p class="section-intro">
+        Practical projects focused on business challenges,
+        implementation, and measurable operational capabilities.
+      </p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-label">Marketing Operations • Prototype</div>
+          <h3>Pinecrest Financial</h3>
+          <p>
+            An AI-assisted marketing campaign operations workbench
+            demonstrating CRM data quality review, customer
+            segmentation, campaign quality assurance, and
+            readiness reporting.
+          </p>
+          <p><strong>Tools:</strong> Excel, HTML, CSS, JavaScript, CSV</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-label">Marketing Strategy • Capstone</div>
+          <h3>Gary Fretwell Digital Marketing Strategy</h3>
+          <p>
+            A strategic digital marketing project focused on
+            audience development, publishing channels, book
+            promotion, and an integrated marketing plan.
+          </p>
+          <p><strong>Focus:</strong> Strategy, research, planning, measurement</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="container">
+      <h2 class="section-heading">Skills & Tools</h2>
+      <p class="section-intro">
+        Capabilities developed through education, hands-on
+        projects, and continued professional learning.
+      </p>
+
+      <div class="skill-list">
+        <span>Microsoft Excel</span>
+        <span>CRM Data Management</span>
+        <span>Data Quality</span>
+        <span>Customer Segmentation</span>
+        <span>Marketing Operations</span>
+        <span>Campaign QA</span>
+        <span>Reporting & Analytics</span>
+        <span>HTML & CSS</span>
+        <span>JavaScript</span>
+        <span>AI-Assisted Workflows</span>
+        <span>Process Improvement</span>
+        <span>Business Strategy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-heading">Let's Connect</h2>
+      <p>
+        I'm interested in opportunities to contribute to
+        organizations through business, marketing, operations,
+        and technology.
+      </p>
+      <p>
+        Professional contact information will be added here.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Amy Bowers | Professional Portfolio
+  </div>
+</footer>
+
+</body>
+</html>
