@@ -17,7 +17,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.grid{display:grid;grid-tem
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.metric{background:#f3f5f7;border:1px solid var(--line);padding:14px;border-radius:5px}.metric strong{display:block;font-size:1.7rem;color:var(--navy)}
 .muted{color:#687887;font-size:.92rem}.status{font-weight:bold;padding:8px 12px;background:#f3f5f7;border-radius:4px;display:inline-block}
 .tablewrap{overflow:auto;max-height:380px}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#eef1f4;position:sticky;top:0}
-footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}a{color:#193f5c}
+footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}footer a.portfolio-return{display:inline-block;margin-top:12px;background:var(--navy);color:white;padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:bold}footer a.portfolio-return:hover{background:#294d6b}a{color:#193f5c}
 @media(max-width:560px){section{padding:16px}}
 </style></head>
 <body>
@@ -53,7 +53,7 @@ footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}a{color:#193
 <button id="run">Run campaign checks</button><div id="report" aria-live="polite"></div>
 </section>
 </main>
-<footer>Pinecrest Financial is fictional · <a href="../pinecrest.html">View the project case study</a> · <a href="../">Amy Bowers Portfolio</a></footer>
+<footer>Pinecrest Financial is fictional · <a href="../pinecrest.html">View the project case study</a><br><a class="portfolio-return" href="../index.html">← Return to Portfolio</a></footer>
 <script>
 const $=id=>document.getElementById(id), required=["Contact ID","First Name","Email Address","State","Product Interest","Customer Status","Marketing Consent","Lead Source","Duplicate Group ID"];let rows=[],sampleRows=[];
 function parseCSV(s){let out=[],row=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=""}else if(c==='\n'){row.push(v.replace(/\r$/,""));out.push(row);row=[];v=""}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,""));out.push(row)}let heads=out.shift().map(x=>x.trim().replace(/^\uFEFF/,""));return out.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(heads.map((h,i)=>[h,(r[i]||"").trim()])))}
