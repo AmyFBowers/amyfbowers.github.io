@@ -27,9 +27,9 @@ footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}a{color:#193
 <section>
 <h2>1 · Import a CRM export</h2>
 <label for="file">Choose a CSV file (75 records; required columns listed below)</label>
-<input id="file" type="file" accept=".csv">
+<button id="demo" type="button">Load fictional sample dataset</button><p class="muted">Or upload your own CSV below.</p><input id="file" type="file" accept=".csv">
 <p class="muted">Required columns: Contact ID, First Name, Email Address, State, Product Interest, Customer Status, Marketing Consent, Lead Source, Duplicate Group ID.</p>
-<div id="message" class="muted" aria-live="polite">Upload your fictional sample CSV to begin.</div>
+<div id="message" class="muted" aria-live="polite">Choose the sample dataset button or upload a CSV to begin.</div>
 </section>
 <section>
 <h2>2 · CRM eligibility and data quality</h2><div id="metrics" class="metrics"><div class="metric">Total records<strong>—</strong></div></div>
@@ -63,5 +63,30 @@ function selected(){return rows.filter(r=>["product","customer","state","source"
 function render(){let a=selected(),eligible=a.filter(r=>r.status==="Eligible"),excluded=a.filter(r=>r.status==="Excluded"),held=a.filter(r=>r.status==="Held"),warn=a.filter(r=>r.warning);$("audience").textContent="Selected audience: "+a.length+" of "+rows.length+" records.";let term=$("search").value.toLowerCase(),st=$("eligibility").value;let shown=a.filter(r=>(st==="All"||r.status===st)&&(!term||r["Contact ID"].toLowerCase().includes(term)||r["Email Address"].toLowerCase().includes(term)));$("records").innerHTML=shown.length?'<table><thead><tr>'+["Contact ID","Consent","Email","Eligibility","Reason","Warning"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+shown.map(r=>'<tr>'+[r["Contact ID"],r["Marketing Consent"],r["Email Address"],r.status,r.reason,r.warning].map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>':'No records match the current filters.';$("metrics").innerHTML=[["Total",rows.length],["Eligible",eligible.length],["Excluded",excluded.length],["Held",held.length],["Shared-email warnings",warn.length]].map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join("")}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("file").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let data=parseCSV(await f.text());let heads=Object.keys(data[0]||{}),missing=required.filter(h=>!heads.includes(h));if(missing.length)throw Error("Missing required columns: "+missing.join(", "));if(heads.length!==9)throw Error("The file must contain exactly 9 columns.");if(data.length!==75)throw Error("Expected 75 records; found "+data.length+".");let ids=data.map(r=>r["Contact ID"]);if(ids.some(x=>!x)||new Set(ids).size!==ids.length)throw Error("Contact IDs must be present and unique.");rows=evaluate(data);selectFill("product","Product Interest");selectFill("customer","Customer Status");selectFill("state","State");selectFill("source","Lead Source");["search","eligibility"].forEach(id=>$(id).disabled=false);["product","customer","state","source","search","eligibility"].forEach(id=>$(id).addEventListener("input",render));$("message").textContent="Import successful: "+rows.length+" records loaded and evaluated.";render()}catch(err){$("message").textContent="Import failed: "+err.message}});
-$("run").addEventListener("click",()=>{let subject=$("subject").value.trim(),body=$("body").value.trim(),checks=[["Campaign name",!!$("campaign").value.trim()],["Objective",!!$("objective").value],["Subject line",!!subject],["Message",!!body],["Subject length (20–60 characters)",subject.length>=20&&subject.length<=60],["Message length (at least 50 characters)",body.length>=50]],flags=["guaranteed approval","no risk","guaranteed results","instant approval","everyone qualifies"].filter(x=>(subject+" "+body).toLowerCase().includes(x)),pass=checks.filter(x=>x[1]).length;$("report").innerHTML='<h3>Campaign content quality report</h3><p>'+checks.map(x=>(x[1]?"PASS: ":"REVIEW: ")+x[0]).join("<br>")+'</p><p>'+(flags.length?"Wording review required: "+flags.join(", "):"No flagged phrases detected.")+'</p><p class="status">'+pass+'/6 checks passed · '+(rows.length?(selected().some(r=>r.status==="Held"||r.warning)?"CRM readiness: Needs review":"CRM readiness: Review eligible audience before approval"):"CRM readiness: Import CRM data first")+'</p><p class="muted">These checks are illustrative only and do not establish legal, regulatory, or deliverability compliance.</p>'});
+
+// Build a deterministic, synthetic 75-record dataset for visitors.
+$("demo").addEventListener("click",()=>{
+ const products=["Auto Financing","Debt Consolidation","Financial Wellness","Home Improvement Financing","Personal Lending"];
+ const states=["AL","FL","GA","MS","NC","SC","TN","AR"];
+ const sources=["Branch","Event","Existing Customer","Referral","Website"];
+ const names=["Alex","Avery","Blake","Cameron","Dakota","Drew","Elliot","Finley","Jamie","Jordan","Logan","Morgan","Parker","Quinn","Reese","Rowan","Sage","Taylor"];
+ const demo=Array.from({length:75},(_,i)=>({
+  "Contact ID":"PF-"+String(1001+i),
+  "First Name":names[i%names.length],
+  "Email Address":i===0?"":i===3||i===4?"shared.contact@example.com":i===1||i===2?"duplicate.contact@example.com":"contact"+(i+1)+"@example.com",
+  "State":states[i%states.length],
+  "Product Interest":products[i%products.length],
+  "Customer Status":i%3===0?"Active Customer":i%3===1?"Former Customer":"Prospect",
+  "Marketing Consent":i<43?"Yes":"No",
+  "Lead Source":sources[i%sources.length],
+  "Duplicate Group ID":i===1||i===2?"DUP-001":""
+ }));
+ rows=evaluate(demo);
+ ["product","customer","state","source"].forEach((id,i)=>selectFill(id,["Product Interest","Customer Status","State","Lead Source"][i]));
+ ["search","eligibility"].forEach(id=>$(id).disabled=false);
+ ["product","customer","state","source","search","eligibility"].forEach(id=>$(id).addEventListener("input",render));
+ $("message").textContent="Sample dataset loaded: 75 fictional records. Expected review totals: 40 eligible, 33 excluded, 2 held.";
+ render();
+});
+\n$("run").addEventListener("click",()=>{let subject=$("subject").value.trim(),body=$("body").value.trim(),checks=[["Campaign name",!!$("campaign").value.trim()],["Objective",!!$("objective").value],["Subject line",!!subject],["Message",!!body],["Subject length (20–60 characters)",subject.length>=20&&subject.length<=60],["Message length (at least 50 characters)",body.length>=50]],flags=["guaranteed approval","no risk","guaranteed results","instant approval","everyone qualifies"].filter(x=>(subject+" "+body).toLowerCase().includes(x)),pass=checks.filter(x=>x[1]).length;$("report").innerHTML='<h3>Campaign content quality report</h3><p>'+checks.map(x=>(x[1]?"PASS: ":"REVIEW: ")+x[0]).join("<br>")+'</p><p>'+(flags.length?"Wording review required: "+flags.join(", "):"No flagged phrases detected.")+'</p><p class="status">'+pass+'/6 checks passed · '+(rows.length?(selected().some(r=>r.status==="Held"||r.warning)?"CRM readiness: Needs review":"CRM readiness: Review eligible audience before approval"):"CRM readiness: Import CRM data first")+'</p><p class="muted">These checks are illustrative only and do not establish legal, regulatory, or deliverability compliance.</p>'});
 </script></body></html>
