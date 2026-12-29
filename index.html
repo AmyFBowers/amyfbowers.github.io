@@ -1,458 +1,648 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Amy Bowers — Business, marketing, and operations professional.">
-<title>Amy Bowers | Business & Marketing</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amy Bowers — Business and marketing professional with graduate education in digital marketing and interests in business operations, marketing technology, and process improvement.">
+  <title>Amy Bowers | Business & Marketing Professional</title>
 
-<style>
-:root {
-  --navy:#172d46;
-  --gold:#b69a62;
-  --cream:#f7f6f2;
-  --white:#fff;
-  --text:#354252;
-  --muted:#687586;
-  --border:#e5e5e0;
-}
-* {box-sizing:border-box;}
-html {scroll-behavior:smooth;}
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:var(--white);
-  line-height:1.7;
-}
-.container {width:min(1100px,90%);margin:auto;}
-header {
-  background:white;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.navigation {
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.brand {
-  color:var(--navy);
-  font-size:1.15rem;
-  font-weight:bold;
-  text-decoration:none;
-}
-nav {display:flex;flex-wrap:wrap;gap:22px;}
-nav a {
-  text-decoration:none;
-  font-size:.9rem;
-  color:var(--text);
-}
-nav a:hover {color:var(--gold);}
-.hero {
-  background:var(--navy);
-  color:white;
-  padding:95px 0;
-}
-.eyebrow {
-  color:#d5bd88;
-  text-transform:uppercase;
-  letter-spacing:.15em;
-  font-size:.78rem;
-  font-weight:bold;
-}
-.hero h1 {
-  max-width:850px;
-  font-size:clamp(2.3rem,5.5vw,4rem);
-  line-height:1.15;
-  margin:20px 0;
-}
-.hero p {
-  max-width:760px;
-  color:#e1e6ec;
-  font-size:1.08rem;
-}
-.credentials {
-  color:#d5bd88;
-  font-size:.92rem;
-  margin:25px 0;
-  font-weight:bold;
-}
-.button {
-  display:inline-block;
-  padding:12px 22px;
-  background:var(--gold);
-  color:var(--navy);
-  text-decoration:none;
-  font-weight:bold;
-  border-radius:3px;
-}
-.button:hover {background:#d0b77e;}
-section {padding:70px 0;}
-.section-heading {
-  color:var(--navy);
-  font-size:2rem;
-  margin:0 0 12px;
-}
-.section-intro {
-  max-width:760px;
-  color:var(--muted);
-  margin-bottom:32px;
-}
-.about,.skills {background:var(--cream);}
-.about-copy {max-width:850px;font-size:1.04rem;}
-.education-grid,.focus-grid,.project-grid {
-  display:grid;
-  gap:22px;
-}
-.education-grid {grid-template-columns:repeat(2,1fr);}
-.focus-grid {grid-template-columns:repeat(3,1fr);}
-.project-grid {grid-template-columns:repeat(2,1fr);}
-.education-card,.focus-card,.project-card {
-  border:1px solid var(--border);
-  background:white;
-  padding:25px;
-  border-radius:4px;
-}
-.education-card h3,.focus-card h3,.project-card h3 {
-  color:var(--navy);
-  margin-top:0;
-}
-.education-card p,.focus-card p,.project-card p {
-  color:var(--muted);
-  font-size:.95rem;
-}
-.degree-label {
-  color:#927641;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  font-size:.75rem;
-  font-weight:bold;
-}
-.project-label {
-  color:#927641;
-  font-size:.76rem;
-  font-weight:bold;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-.skill-group {margin:28px 0;}
-.skill-group h3 {color:var(--navy);}
-.skill-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-.skill-list span {
-  background:white;
-  border:1px solid var(--border);
-  padding:8px 14px;
-  border-radius:3px;
-  color:var(--navy);
-  font-size:.9rem;
-}
-.developing-note {
-  color:var(--muted);
-  font-size:.92rem;
-  max-width:800px;
-}
-.contact {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-}
-.contact h2 {color:white;}
-.contact p {color:#e1e6ec;max-width:650px;margin:0 auto 25px;}
-footer {
-  background:#102238;
-  color:#cbd3dc;
-  padding:22px 0;
-  text-align:center;
-  font-size:.85rem;
-}
-@media(max-width:750px) {
-  .navigation {
-    align-items:flex-start;
-    flex-direction:column;
-    padding:17px 0;
-  }
-  nav {gap:12px;}
-  .education-grid,.focus-grid,.project-grid {
-    grid-template-columns:1fr;
-  }
-  .hero {padding:70px 0;}
-  section {padding:55px 0;}
-}
-</style>
+  <style>
+    :root {
+      --navy: #193149;
+      --navy-dark: #14283d;
+      --gold: #c5a76a;
+      --gold-light: #dfc994;
+      --cream: #f7f6f2;
+      --white: #ffffff;
+      --text: #263746;
+      --muted: #697784;
+      --border: #e2e2df;
+      --content-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--content-width));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 65px 0 70px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: -1.3px;
+      max-width: 850px;
+      margin-bottom: 23px;
+    }
+
+    .hero p {
+      max-width: 790px;
+      font-size: 1.04rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      color: #f0f2f4;
+    }
+
+    .credentials {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 24px;
+      margin-bottom: 22px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 3px;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: var(--gold-light);
+    }
+
+    /* General sections */
+
+    section {
+      padding: 65px 0;
+    }
+
+    section.alternate {
+      background: var(--cream);
+    }
+
+    .section-heading {
+      color: var(--navy);
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 850px;
+      margin-bottom: 32px;
+    }
+
+    .body-copy {
+      max-width: 900px;
+    }
+
+    .body-copy p {
+      margin-bottom: 16px;
+    }
+
+    /* Cards */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-label {
+      color: #927844;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    /* Education */
+
+    .education-card {
+      min-height: 190px;
+    }
+
+    .education-card h3 {
+      font-size: 1.18rem;
+    }
+
+    /* Areas of focus */
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .focus-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 25px;
+    }
+
+    .focus-card h3 {
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-size: 1.12rem;
+    }
+
+    .focus-card p {
+      color: var(--muted);
+    }
+
+    /* Skills */
+
+    .skill-group {
+      margin-bottom: 27px;
+    }
+
+    .skill-group h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      margin-bottom: 13px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.91rem;
+      border-radius: 3px;
+    }
+
+    .skill-note {
+      color: var(--muted);
+      font-size: 0.91rem;
+      max-width: 850px;
+      margin-top: 10px;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-section .section-heading {
+      color: var(--white);
+    }
+
+    .contact-section p {
+      color: #e3e8ed;
+      max-width: 650px;
+      margin: 0 auto 20px;
+    }
+
+    .contact-placeholder {
+      color: var(--gold-light);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--navy-dark);
+      color: #dce2e8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 850px) {
+      nav {
+        padding: 15px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 12px 20px;
+      }
+
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 0 52px;
+      }
+
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .section-heading {
+        font-size: 1.7rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 8px 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-<div class="container navigation">
-<a class="brand" href="#home">Amy Bowers</a>
-<nav aria-label="Main navigation">
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#focus">Areas of Focus</a>
-<a href="#projects">Projects</a>
-<a href="#skills">Skills</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
-</header>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">Amy Bowers</a>
 
-<main>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#focus">Areas of Focus</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-<section class="hero" id="home">
-<div class="container">
-<div class="eyebrow">Business • Marketing • Operations</div>
+  <main>
 
-<h1>Business-minded marketing professional connecting strategy, operations, and technology.</h1>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Business • Marketing • Operations</div>
 
-<p>
-With graduate-level education in digital marketing and a foundation
-in business administration, I bring together strategic thinking,
-analytical problem-solving, and a practical understanding of how
-marketing supports business performance.
-</p>
+        <h1>Business-minded marketing professional connecting strategy, operations, and technology.</h1>
 
-<p>
-I'm particularly interested in the operational side of marketing:
-improving processes, strengthening customer relationships,
-organizing information, and helping organizations make better
-use of their resources and systems.
-</p>
+        <p>
+          With graduate-level education in digital marketing and a foundation
+          in business administration, I bring together strategic thinking,
+          analytical problem-solving, and a practical understanding of how
+          marketing supports business performance.
+        </p>
 
-<p>
-I'm continuing to develop my capabilities in marketing technology,
-automation, analytics, and AI-assisted business processes through
-hands-on projects and professional learning.
-</p>
+        <p>
+          I'm particularly interested in the operational side of marketing:
+          improving processes, strengthening customer relationships,
+          organizing information, and helping organizations make better use
+          of their resources and systems.
+        </p>
 
-<div class="credentials">
-MS Digital Marketing &nbsp;|&nbsp;
-BS Business Administration – Marketing
-</div>
+        <p>
+          I'm continuing to develop my capabilities in marketing technology,
+          automation, analytics, and AI-assisted business processes through
+          hands-on projects and professional learning.
+        </p>
 
-<a class="button" href="#projects">Explore My Work</a>
-</div>
-</section>
+        <div class="credentials">
+          MS Digital Marketing &nbsp; | &nbsp;
+          BS Business Administration – Marketing
+        </div>
 
-<section class="about" id="about">
-<div class="container">
-<h2 class="section-heading">About Me</h2>
+        <a class="button" href="#projects">Explore My Work</a>
+      </div>
+    </section>
 
-<div class="about-copy">
-<p>
-I'm Amy Bowers, a business and marketing professional with
-a background in business administration and graduate education
-in digital marketing.
-</p>
+    <section class="alternate" id="about">
+      <div class="container">
+        <h2 class="section-heading">About Me</h2>
 
-<p>
-My interests span marketing strategy, business operations,
-customer relationships, and the practical systems that help
-organizations work more effectively.
-</p>
+        <div class="body-copy">
+          <p>
+            I'm Amy Bowers, a business and marketing professional with a
+            background in business administration and graduate education
+            in digital marketing.
+          </p>
 
-<p>
-I enjoy the analytical and operational side of marketing:
-organizing information, evaluating performance, improving
-workflows, and finding practical solutions to business challenges.
-</p>
+          <p>
+            My interests span marketing strategy, business operations,
+            customer relationships, and the practical systems that help
+            organizations work more effectively.
+          </p>
 
-<p>
-Through independent projects and continued learning, I'm
-building practical capabilities in CRM, data management,
-reporting, marketing technology, and AI-assisted processes.
-</p>
-</div>
-</div>
-</section>
+          <p>
+            I enjoy the analytical and operational side of marketing:
+            organizing information, evaluating performance, improving
+            workflows, and finding practical solutions to business challenges.
+          </p>
 
-<section id="education">
-<div class="container">
-<h2 class="section-heading">Education</h2>
-<p class="section-intro">
-Academic preparation in business administration and digital marketing.
-</p>
+          <p>
+            Through independent projects and continued learning, I'm building
+            practical capabilities in CRM, data management, reporting,
+            marketing technology, and AI-assisted processes.
+          </p>
+        </div>
+      </div>
+    </section>
 
-<div class="education-grid">
+    <section id="education">
+      <div class="container">
+        <h2 class="section-heading">Education</h2>
 
-<article class="education-card">
-<div class="degree-label">Graduate Degree</div>
-<h3>Master of Science in Digital Marketing</h3>
-<p>Western Governors University</p>
-<p>Completed December 2026</p>
-</article>
+        <p class="section-intro">
+          Academic preparation in business administration and digital marketing.
+        </p>
 
-<article class="education-card">
-<div class="degree-label">Undergraduate Degree</div>
-<h3>Bachelor of Science in Business Administration – Marketing</h3>
-<p>Western Governors University</p>
-</article>
+        <div class="card-grid">
+          <article class="card education-card">
+            <div class="card-label">Graduate Degree</div>
+            <h3>Master of Science in Digital Marketing</h3>
+            <p>Western Governors University</p>
+            <p>Completed December 2026</p>
+          </article>
 
-</div>
-</div>
-</section>
+          <article class="card education-card">
+            <div class="card-label">Undergraduate Degree</div>
+            <h3>Bachelor of Science in Business Administration – Marketing</h3>
+            <p>Western Governors University</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="focus">
-<div class="container">
-<h2 class="section-heading">Areas of Focus</h2>
-<p class="section-intro">
-A broad business foundation supported by marketing knowledge,
-analytical thinking, and developing technical capabilities.
-</p>
+    <section class="alternate" id="focus">
+      <div class="container">
+        <h2 class="section-heading">Areas of Focus</h2>
 
-<div class="focus-grid">
+        <p class="section-intro">
+          A broad business foundation supported by marketing knowledge,
+          analytical thinking, and developing technical capabilities.
+        </p>
 
-<article class="focus-card">
-<h3>Business & Operations</h3>
-<p>
-Business administration, process improvement,
-operational efficiency, project coordination,
-and practical problem-solving.
-</p>
-</article>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <h3>Business & Operations</h3>
+            <p>
+              Business administration, process improvement, operational
+              efficiency, project coordination, and practical problem-solving.
+            </p>
+          </article>
 
-<article class="focus-card">
-<h3>Marketing & Customers</h3>
-<p>
-Marketing strategy, campaign operations,
-customer relationship management, data quality,
-segmentation, and performance measurement.
-</p>
-</article>
+          <article class="focus-card">
+            <h3>Marketing & Customers</h3>
+            <p>
+              Marketing strategy, campaign operations, customer relationship
+              management, data quality, segmentation, and performance measurement.
+            </p>
+          </article>
 
-<article class="focus-card">
-<h3>Technology & Innovation</h3>
-<p>
-Developing knowledge of marketing technology,
-automation, analytics, systems integration,
-and AI-assisted business processes.
-</p>
-</article>
+          <article class="focus-card">
+            <h3>Technology & Innovation</h3>
+            <p>
+              Developing knowledge of marketing technology, automation,
+              analytics, systems integration, and AI-assisted business processes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-</div>
-</div>
-</section>
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-heading">Selected Projects</h2>
 
-<section class="about" id="projects">
-<div class="container">
-<h2 class="section-heading">Selected Projects</h2>
-<p class="section-intro">
-Applied projects exploring business challenges, strategic planning,
-and practical operational solutions.
-</p>
+        <p class="section-intro">
+          Applied projects exploring business challenges, strategic planning,
+          and practical operational solutions.
+        </p>
 
-<div class="project-grid">
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-label">Marketing Operations • Portfolio Prototype</div>
+            <h3>Pinecrest Financial</h3>
 
-<article class="project-card">
-<div class="project-label">Marketing Operations • Portfolio Prototype</div>
-<h3>Pinecrest Financial</h3>
-<p>
-An AI-assisted marketing campaign operations workbench
-demonstrating CRM data quality review, customer segmentation,
-campaign preparation, quality assurance, and readiness reporting.
-</p>
-<p><strong>Tools:</strong> Excel, HTML, CSS, JavaScript, CSV</p>
-<p><strong>Project type:</strong> Fictional business simulation</p>
-</article>
+            <p>
+              An AI-assisted marketing campaign operations workbench
+              demonstrating CRM data quality review, customer segmentation,
+              campaign preparation, quality assurance, and readiness reporting.
+            </p>
 
-<article class="project-card">
-<div class="project-label">Digital Marketing • Academic Capstone</div>
-<h3>Gary Fretwell Digital Marketing Strategy</h3>
-<p>
-A strategic digital marketing project focused on audience
-development, publishing channels, book promotion, and an
-integrated marketing plan.
-</p>
-<p><strong>Focus:</strong> Strategy, research, planning, and measurement</p>
-<p><strong>Project type:</strong> WGU graduate capstone</p>
-</article>
+            <p>
+              <strong>Tools:</strong> Excel, HTML, CSS, JavaScript, CSV
+            </p>
 
-</div>
-</div>
-</section>
+            <p>
+              <strong>Project type:</strong> Fictional business simulation
+            </p>
+          </article>
 
-<section class="skills" id="skills">
-<div class="container">
-<h2 class="section-heading">Skills & Professional Development</h2>
-<p class="section-intro">
-Capabilities developed through formal education, hands-on
-projects, and continued professional learning.
-</p>
+          <article class="card">
+            <div class="card-label">Digital Marketing • Academic Capstone</div>
+            <h3>Gary Fretwell Digital Marketing Strategy</h3>
 
-<div class="skill-group">
-<h3>Business & Marketing</h3>
-<div class="skill-list">
-<span>Business Administration</span>
-<span>Marketing Strategy</span>
-<span>Digital Marketing</span>
-<span>Campaign Operations</span>
-<span>Project Coordination</span>
-<span>Process Improvement</span>
-</div>
-</div>
+            <p>
+              A strategic digital marketing project focused on audience
+              development, publishing channels, book promotion, and an
+              integrated marketing plan.
+            </p>
 
-<div class="skill-group">
-<h3>Data & Customer Operations</h3>
-<div class="skill-list">
-<span>Microsoft Excel</span>
-<span>CRM Data Management</span>
-<span>Data Quality Review</span>
-<span>Customer Segmentation</span>
-<span>Reporting</span>
-<span>Campaign Quality Assurance</span>
-</div>
-</div>
+            <p>
+              <strong>Focus:</strong> Strategy, research, planning, and measurement
+            </p>
 
-<div class="skill-group">
-<h3>Developing Technical Knowledge</h3>
-<div class="skill-list">
-<span>Marketing Technology</span>
-<span>Marketing Automation</span>
-<span>HTML & CSS</span>
-<span>JavaScript Fundamentals</span>
-<span>Analytics</span>
-<span>AI-Assisted Workflows</span>
-</div>
-<p class="developing-note">
-These are areas of continued learning and practical development.
-My portfolio projects demonstrate introductory, applied experience
-rather than advanced technical specialization.
-</p>
-</div>
+            <p>
+              <strong>Project type:</strong> WGU graduate capstone
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-</div>
-</section>
+    <section class="alternate" id="skills">
+      <div class="container">
+        <h2 class="section-heading">Skills & Professional Development</h2>
 
-<section class="contact" id="contact">
-<div class="container">
-<h2 class="section-heading">Let's Connect</h2>
-<p>
-I'm interested in opportunities where business knowledge,
-marketing, organization, and practical problem-solving
-can contribute to better outcomes.
-</p>
-<p>
-Professional contact information will be added here.
-</p>
-</div>
-</section>
+        <p class="section-intro">
+          Capabilities developed through formal education, hands-on projects,
+          and continued professional learning.
+        </p>
 
-</main>
+        <div class="skill-group">
+          <h3>Business & Marketing</h3>
+          <div class="skill-list">
+            <span class="skill">Business Administration</span>
+            <span class="skill">Marketing Strategy</span>
+            <span class="skill">Digital Marketing</span>
+            <span class="skill">Campaign Operations</span>
+            <span class="skill">Project Coordination</span>
+            <span class="skill">Process Improvement</span>
+          </div>
+        </div>
 
-<footer>
-<div class="container">
-© 2026 Amy Bowers | Professional Portfolio
-</div>
-</footer>
+        <div class="skill-group">
+          <h3>Data & Customer Operations</h3>
+          <div class="skill-list">
+            <span class="skill">Microsoft Excel</span>
+            <span class="skill">CRM Data Management</span>
+            <span class="skill">Data Quality Review</span>
+            <span class="skill">Customer Segmentation</span>
+            <span class="skill">Reporting</span>
+            <span class="skill">Campaign Quality Assurance</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Developing Technical Knowledge</h3>
+          <div class="skill-list">
+            <span class="skill">Marketing Technology</span>
+            <span class="skill">Marketing Automation</span>
+            <span class="skill">HTML & CSS</span>
+            <span class="skill">JavaScript Fundamentals</span>
+            <span class="skill">Analytics</span>
+            <span class="skill">AI-Assisted Workflows</span>
+          </div>
+
+          <p class="skill-note">
+            These are areas of continued learning and practical development.
+            My portfolio projects demonstrate introductory, applied experience
+            rather than advanced technical specialization.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <h2 class="section-heading">Let's Connect</h2>
+
+        <p>
+          I'm interested in opportunities where business knowledge,
+          marketing, organization, and practical problem-solving come together.
+        </p>
+
+        <p class="contact-placeholder">
+          Contact information coming soon.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Amy Bowers | Professional Portfolio
+  </footer>
 
 </body>
 </html>
