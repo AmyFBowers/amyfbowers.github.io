@@ -27,7 +27,7 @@ footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}a{color:#193
 <section>
 <h2>1 · Import a CRM export</h2>
 <label for="file">Choose a CSV file (75 records; required columns listed below)</label>
-<button id="demo" type="button">Load fictional sample dataset</button><p class="muted">Or upload your own CSV below.</p><input id="file" type="file" accept=".csv">
+<button id="demo" type="button">Load fictional sample dataset</button> <button id="download" type="button" disabled>Download sample CSV</button><p class="muted">To use the original fictional dataset, select its CSV file with the upload control below. The file picker opens your computer so you can choose a file; it is not a website link.</p><input id="file" type="file" accept=".csv">
 <p class="muted">Required columns: Contact ID, First Name, Email Address, State, Product Interest, Customer Status, Marketing Consent, Lead Source, Duplicate Group ID.</p>
 <div id="message" class="muted" aria-live="polite">Choose the sample dataset button or upload a CSV to begin.</div>
 </section>
@@ -55,7 +55,7 @@ footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}a{color:#193
 </main>
 <footer>Pinecrest Financial is fictional · <a href="../pinecrest.html">View the project case study</a> · <a href="../">Amy Bowers Portfolio</a></footer>
 <script>
-const $=id=>document.getElementById(id), required=["Contact ID","First Name","Email Address","State","Product Interest","Customer Status","Marketing Consent","Lead Source","Duplicate Group ID"];let rows=[];
+const $=id=>document.getElementById(id), required=["Contact ID","First Name","Email Address","State","Product Interest","Customer Status","Marketing Consent","Lead Source","Duplicate Group ID"];let rows=[],sampleRows=[];
 function parseCSV(s){let out=[],row=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=""}else if(c==='\n'){row.push(v.replace(/\r$/,""));out.push(row);row=[];v=""}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,""));out.push(row)}let heads=out.shift().map(x=>x.trim().replace(/^\uFEFF/,""));return out.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(heads.map((h,i)=>[h,(r[i]||"").trim()])))}
 function evaluate(data){let counts={};data.forEach(r=>{let e=r["Email Address"].toLowerCase();if(e)counts[e]=(counts[e]||0)+1});return data.map(r=>{let reason="Passed consent, email, and duplicate checks.",status="Eligible";if(r["Marketing Consent"]!=="Yes"){status="Excluded";reason="Marketing consent is not Yes."}else if(!r["Email Address"]){status="Excluded";reason="Email address is missing."}else if(r["Duplicate Group ID"]){status="Held";reason="Potential duplicate identity requires review."}return {...r,status,reason,warning:r["Email Address"]&&counts[r["Email Address"].toLowerCase()]>1?"Shared email address":""}})}
 function selectFill(id,key){let el=$(id),vals=[...new Set(rows.map(r=>r[key]).filter(Boolean))].sort();el.innerHTML='<option>All</option>'+vals.map(v=>'<option></option>').join("");[...el.options].slice(1).forEach((o,i)=>o.textContent=o.value=vals[i]);el.disabled=false}
@@ -81,7 +81,7 @@ $("demo").addEventListener("click",()=>{
   "Lead Source":sources[i%sources.length],
   "Duplicate Group ID":i===1||i===2?"DUP-001":""
  }));
- rows=evaluate(demo);
+ sampleRows=demo;rows=evaluate(demo);
  ["product","customer","state","source"].forEach((id,i)=>selectFill(id,["Product Interest","Customer Status","State","Lead Source"][i]));
  ["search","eligibility"].forEach(id=>$(id).disabled=false);
  ["product","customer","state","source","search","eligibility"].forEach(id=>$(id).addEventListener("input",render));
