@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Functional seven-KPI marketing measurement dashboard portfolio demonstration based on Amy Bowers' Gary Fretwell digital marketing capstone.">
+<title>Marketing Measurement Dashboard | Gary Fretwell | Amy Bowers</title>
+<style>
+:root{--navy:#193149;--deep:#14283d;--gold:#c5a76a;--gold2:#dfc994;--cream:#f7f6f2;--ink:#293946;--muted:#697784;--line:#e1e3e3;--green:#32664f;--red:#9b4b40;--blue:#416987}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5;background:#fff}a{color:inherit;text-decoration:none}.wrap{width:min(94%,1200px);margin:auto}
+header{border-bottom:1px solid var(--line)}nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:700;color:var(--navy)}.back{color:var(--navy);font-size:.9rem;font-weight:700}
+.hero{background:var(--navy);color:#fff;padding:48px 0}.eyebrow{color:var(--gold2);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:10px 0}.hero p{color:#e2e9ee;max-width:880px;margin:0}.meta{margin-top:17px;color:var(--gold2);font-size:.82rem;font-weight:700}
+main{padding:30px 0 60px}.notice{background:#f2efe7;border-left:4px solid var(--gold);padding:15px 18px;margin-bottom:22px;font-size:.9rem}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}.toolbar label{font-weight:700;color:var(--navy);font-size:.88rem}.toolbar select,.toolbar button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--navy);font-weight:700}.toolbar button{background:var(--navy);color:white;cursor:pointer}.toolbar button.secondary{background:#e9edf0;color:var(--navy)}
+h2{font-size:1.45rem;color:var(--navy);margin:32px 0 7px}.sub{color:var(--muted);font-size:.88rem;margin:0 0 15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{border:1px solid var(--line);border-radius:4px;padding:16px;background:white}.card .kpi{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;font-weight:700}.card strong{display:block;color:var(--navy);font-size:1.8rem;line-height:1.2;margin:8px 0 4px}.card small{font-size:.76rem;color:var(--muted)}.trend{font-size:.76rem;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:4px;padding:18px;background:#fff}.chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.chart-title{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:14px}.bars{display:flex;align-items:flex-end;gap:12px;height:150px;border-bottom:1px solid var(--line);padding:0 5px}.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px}.bar{width:min(44px,75%);background:var(--gold);border-radius:3px 3px 0 0;min-height:2px}.bar-col b{font-size:.72rem;color:var(--navy)}.bar-col span{font-size:.7rem;color:var(--muted);white-space:nowrap}.legend{font-size:.72rem;color:var(--muted);margin-top:9px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:4px}table{width:100%;border-collapse:collapse;min-width:900px;font-size:.83rem}th{background:var(--navy);color:white;text-align:left;padding:11px}td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#faf9f6}tr:last-child td{border-bottom:0}.kpiname{font-weight:700;color:var(--navy)}.kpidetail{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}.edit{width:100px;padding:7px;border:1px solid #d8dfe3;border-radius:3px;font:inherit;color:var(--ink)}.edit:focus{outline:2px solid var(--gold);outline-offset:1px}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{padding:16px;background:var(--cream);border-left:3px solid var(--gold)}.insight b{display:block;color:var(--navy);margin-bottom:6px}.insight p{font-size:.82rem;color:var(--muted);margin:0}
+.method{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.method article{border:1px solid var(--line);padding:17px;border-radius:4px}.method h3{color:var(--navy);font-size:1rem;margin:0 0 6px}.method p{font-size:.83rem;color:var(--muted);margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.actions a,.actions button{padding:10px 15px;border-radius:3px;border:0;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}.actions a.secondary{background:#e9edf0;color:var(--navy)}
+footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-size:.82rem}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.chart-grid,.insights,.method{grid-template-columns:1fr}.hero{padding:40px 0}nav{padding:12px 0;align-items:flex-start;flex-direction:column}}
+@media(max-width:440px){.cards{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}}
+@media print{header,.toolbar,.actions,footer{display:none!important}.hero{background:#fff;color:var(--navy);padding:20px 0}.hero p,.meta{color:#444}.wrap{width:100%}.panel,.card{break-inside:avoid}body{font-size:9pt}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">Amy Bowers · Portfolio</a><a class="back" href="fretwell.html">← Return to Fretwell Case Study</a></nav></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Applied Portfolio Extension · Marketing Analytics</div><h1>Seven-KPI Marketing Measurement Dashboard</h1><p>A working reporting demonstration that follows the reader journey from search discovery and website engagement through email, social, book outcomes, and qualified professional inquiries.</p><div class="meta">Illustrative sample data · Not connected to Gary Fretwell’s accounts or reporting platforms</div></div></section>
+<main class="wrap">
+<div class="notice"><b>Important data note:</b> Every number in this dashboard is fictional sample data created to demonstrate reporting and analysis. It is not Gary’s actual traffic, subscriber count, engagement, book sales, royalties, or inquiries. The original capstone did not have access to private analytics or retailer reports. Replace sample values with verified exports before drawing business conclusions.</div>
+<div class="toolbar"><label>Reporting period <select id="period"><option value="0">January 2027 · Sample</option><option value="1">February 2027 · Sample</option><option value="2">March 2027 · Sample</option></select></label><div><button class="secondary" id="reset">Reset sample data</button> <button id="print">Print / Save PDF</button></div></div>
+<h2>Executive scorecard</h2><p class="sub">Seven KPIs from the original capstone. The selected month is compared with the preceding sample month.</p>
+<div class="cards" id="cards">
+<div class="card"><div class="kpi">1 · Organic search clicks</div><strong id="v0">—</strong><span class="trend" id="t0">—</span><small>Google Search Console</small></div>
+<div class="card"><div class="kpi">2 · Website key actions</div><strong id="v1">—</strong><span class="trend" id="t1">—</span><small>GA4 · completed events</small></div>
+<div class="card"><div class="kpi">3 · Net email audience growth</div><strong id="v2">—</strong><span class="trend" id="t2">—</span><small>Email provider · net subscribers</small></div>
+<div class="card"><div class="kpi">4 · Email unique click rate</div><strong id="v3">—</strong><span class="trend" id="t3">—</span><small>Delivered email denominator</small></div>
+<div class="card"><div class="kpi">5 · Social & video engagement</div><strong id="v4">—</strong><span class="trend" id="t4">—</span><small>Cross-platform interactions</small></div>
+<div class="card"><div class="kpi">6 · Book units sold</div><strong id="v5">—</strong><span class="trend" id="t5">—</span><small>Retailer reports · units</small></div>
+<div class="card"><div class="kpi">6 · Book royalties</div><strong id="v6">—</strong><span class="trend" id="t6">—</span><small>Retailer reports · USD</small></div>
+<div class="card"><div class="kpi">7 · Qualified inquiries</div><strong id="v7">—</strong><span class="trend" id="t7">—</span><small>Inquiry log · qualified only</small></div>
+</div>
+<h2>Trend view</h2><p class="sub">Three illustrative reporting periods. Each chart uses its own scale; do not compare bar heights across different measures.</p>
+<div class="chart-grid">
+<div class="panel"><div class="chart-title">Organic Google search clicks</div><div class="bars" id="chart0"></div><div class="legend">Source: Google Search Console · clicks</div></div>
+<div class="panel"><div class="chart-title">Completed website key actions</div><div class="bars" id="chart1"></div><div class="legend">Source: GA4 · completed signup, contact, inquiry, and retailer-click events reported separately in source exports</div></div>
+<div class="panel"><div class="chart-title">Net confirmed email audience growth</div><div class="bars" id="chart2"></div><div class="legend">Source: email provider · new confirmed subscribers less unsubscribes and removals</div></div>
+<div class="panel"><div class="chart-title">Book units sold</div><div class="bars" id="chart3"></div><div class="legend">Source: KDP and other retailer reports · units</div></div>
+</div>
+<h2>Editable sample data</h2><p class="sub">Change the values to test how the scorecard and trend charts respond. These edits remain in this page only and are not saved to a connected account.</p>
+<div class="tablebox"><table><thead><tr><th>Measure</th><th>January</th><th>February</th><th>March</th><th>Definition / reporting note</th></tr></thead><tbody>
+<tr><td><span class="kpiname">1. Organic Google search clicks</span><span class="kpidetail">Attract</span></td><td><input class="edit" type="number" min="0" data-k="0" data-m="0" value="820"></td><td><input class="edit" type="number" min="0" data-k="0" data-m="1" value="910"></td><td><input class="edit" type="number" min="0" data-k="0" data-m="2" value="1040"></td><td>Monthly clicks from unpaid Google search results to the website. Also review impressions, CTR, queries, and landing pages.</td></tr>
+<tr><td><span class="kpiname">2. Website engagement & key actions</span><span class="kpidetail">Engage and act</span></td><td><input class="edit" type="number" min="0" data-k="1" data-m="0" value="74"></td><td><input class="edit" type="number" min="0" data-k="1" data-m="1" value="88"></td><td><input class="edit" type="number" min="0" data-k="1" data-m="2" value="103"></td><td>Engaged sessions plus separately reported completed signup, contact, speaking inquiry, and retailer-link click events. Do not treat unconfirmed clicks as conversions.</td></tr>
+<tr><td><span class="kpiname">3. Net email audience growth</span><span class="kpidetail">Capture</span></td><td><input class="edit" type="number" data-k="2" data-m="0" value="12"></td><td><input class="edit" type="number" data-k="2" data-m="1" value="18"></td><td><input class="edit" type="number" data-k="2" data-m="2" value="15"></td><td>Confirmed marketing subscribers added minus unsubscribes and removals. Keep Inner Circle and The Wise Effort lists separate.</td></tr>
+<tr><td><span class="kpiname">4. Email unique click rate</span><span class="kpidetail">Nurture</span></td><td><input class="edit" type="number" min="0" max="100" step=".1" data-k="3" data-m="0" value="3.8"></td><td><input class="edit" type="number" min="0" max="100" step=".1" data-k="3" data-m="1" value="4.2"></td><td><input class="edit" type="number" min="0" max="100" step=".1" data-k="3" data-m="2" value="4.5"></td><td>Unique recipients clicking at least one link divided by delivered marketing emails. Review unsubscribes and bounces separately; do not use opens as the main measure.</td></tr>
+<tr><td><span class="kpiname">5. Social and video engagement</span><span class="kpidetail">Discover and engage</span></td><td><input class="edit" type="number" min="0" data-k="4" data-m="0" value="460"></td><td><input class="edit" type="number" min="0" data-k="4" data-m="1" value="520"></td><td><input class="edit" type="number" min="0" data-k="4" data-m="2" value="610"></td><td>Platform-specific reach/impressions, interactions, link clicks, and follower trends; YouTube views, watch time, and average view duration. Compare each platform with its own baseline.</td></tr>
+<tr><td><span class="kpiname">6. Book units sold</span><span class="kpidetail">Convert</span></td><td><input class="edit" type="number" min="0" data-k="5" data-m="0" value="36"></td><td><input class="edit" type="number" min="0" data-k="5" data-m="1" value="42"></td><td><input class="edit" type="number" min="0" data-k="5" data-m="2" value="48"></td><td>Units by title, format, retailer, and period. Note promotions, publication dates, availability, and seasonal effects.</td></tr>
+<tr><td><span class="kpiname">6. Book royalties / earnings</span><span class="kpidetail">Commercial outcome</span></td><td><input class="edit" type="number" min="0" step=".01" data-k="6" data-m="0" value="126.40"></td><td><input class="edit" type="number" min="0" step=".01" data-k="6" data-m="1" value="151.20"></td><td><input class="edit" type="number" min="0" step=".01" data-k="6" data-m="2" value="178.60"></td><td>Reported royalties by title, format, retailer, and period. Reported earnings are a main commercial measure; clicks and engagement are not sales.</td></tr>
+<tr><td><span class="kpiname">7. Qualified speaking / consulting inquiries</span><span class="kpidetail">Expand · secondary</span></td><td><input class="edit" type="number" min="0" data-k="7" data-m="0" value="2"></td><td><input class="edit" type="number" min="0" data-k="7" data-m="1" value="3"></td><td><input class="edit" type="number" min="0" data-k="7" data-m="2" value="2"></td><td>Relevant inquiries with a clear need and usable contact details. Track proposals, confirmed engagements, and income separately.</td></tr>
+</tbody></table></div>
+<h2>Reporting interpretation</h2><p class="sub">Example prompts for a monthly review. They are not automated conclusions about actual performance.</p>
+<div class="insights">
+<div class="insight"><b>Discovery</b><p>Are unpaid search clicks increasing for relevant queries and priority article or book pages? Check Search Console impressions and CTR before assuming more clicks mean better-fit readers.</p></div>
+<div class="insight"><b>Reader actions</b><p>Which landing pages and sources lead to completed signups, contact submissions, and retailer clicks? Keep each action separate to avoid double counting.</p></div>
+<div class="insight"><b>Commercial outcomes</b><p>Do reported book units and royalties change by title and format? Review promotions, availability, release dates, and seasonality before attributing a change to marketing.</p></div>
+</div>
+<h2>Measurement setup and cadence</h2>
+<div class="method">
+<article><h3>Sources</h3><p>Google Search Console for organic search; GA4 for engaged sessions and configured key events; email provider reports for confirmed list growth and unique clicks; native platform insights for social/video; KDP and retailer reports for book orders and royalties; an inquiry log for qualified opportunities.</p></article>
+<article><h3>Baseline before targets</h3><p>Use 30–90 days of reliable website, search, email, and social data and 3–6 months of book-sales history where available. Set six- and twelve-month numeric targets only after reviewing the baseline and available capacity.</p></article>
+<article><h3>Weekly · 10 minutes</h3><p>Check broken forms and retailer links, new qualified inquiries, and urgent campaign or delivery issues. Resolve exceptions rather than compiling a full report.</p></article>
+<article><h3>Monthly · 30–45 minutes</h3><p>Update all seven KPIs, compare with the prior month and baseline, review the strongest content and referral sources, review book sales, and choose two or three next actions.</p></article>
+<article><h3>Quarterly · 45–60 minutes</h3><p>Review channel contribution, reader engagement, book outcomes, inquiry quality, workload, and strategic fit. Decide what to keep, adjust, or stop.</p></article>
+<article><h3>Six- and twelve-month reviews</h3><p>Review progress against the baseline and agreed targets, including book sales and earnings, audience growth, useful content paths, and qualified professional opportunities.</p></article>
+</div>
+<div class="actions"><a href="fretwell.html">← Return to Fretwell Case Study</a><a class="secondary" href="fretwell-90-day-plan.html">90-Day Roadmap</a><button id="download">Download data as CSV</button><button id="print2">Print / Save PDF</button></div>
+</main><footer>© 2026 Amy Bowers · Functional marketing measurement portfolio demonstration</footer>
+<script>
+(function(){
+ const inputs=[...document.querySelectorAll("input[data-k]")];
+ const names=["Organic Google search clicks","Website engagement and key actions","Net email audience growth","Email unique click rate (%)","Social and video engagement","Book units sold","Book royalties / earnings (USD)","Qualified speaking and consulting inquiries"];
+ const fmt=(k,v)=>k===3?v.toFixed(1)+"%":k===6?"$"+v.toFixed(2):Math.round(v).toLocaleString();
+ function get(k,m){const el=inputs.find(x=>+x.dataset.k===k&&+x.dataset.m===m);return el?Number(el.value)||0:0}
+ function render(){
+  const m=+document.getElementById("period").value,prev=Math.max(0,m-1);
+  for(let k=0;k<8;k++){
+   const v=get(k,m),p=get(k,prev),el=document.getElementById("v"+k),trend=document.getElementById("t"+k);
+   el.textContent=fmt(k,v);
+   if(m===0){trend.textContent="First sample month";trend.className="trend neutral"}
+   else {const diff=v-p,pct=p===0?null:diff/p*100;trend.textContent=(diff>0?"▲ ":diff<0?"▼ ":"→ ")+(diff>0?"+":"")+fmt(k,diff)+(pct===null?"": " ("+(pct>0?"+":"")+pct.toFixed(1)+"%)")+" vs prior month";trend.className="trend "+(diff>0?"up":diff<0?"down":"neutral")}
+  }
+  draw(0,0);draw(1,1);draw(2,2);draw(3,5);
+ }
+ function draw(chartId,k){
+  const el=document.getElementById("chart"+chartId),vals=[0,1,2].map(m=>get(k,m)),max=Math.max(...vals,1);
+  el.innerHTML="";
+  vals.forEach((v,i)=>{const col=document.createElement("div");col.className="bar-col";const b=document.createElement("b");b.textContent=fmt(k,v);const bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(2,v/max*112)+"px";const label=document.createElement("span");label.textContent=["Jan","Feb","Mar"][i];col.append(b,bar,label);el.append(col)});
+ }
+ inputs.forEach(x=>x.addEventListener("input",render));document.getElementById("period").addEventListener("change",render);
+ document.getElementById("reset").addEventListener("click",()=>{const defaults=[820,910,1040,74,88,103,12,18,15,3.8,4.2,4.5,460,520,610,36,42,48,126.4,151.2,178.6,2,3,2];inputs.forEach((x,i)=>x.value=defaults[i]);render()});
+ document.getElementById("print").addEventListener("click",()=>window.print());document.getElementById("print2").addEventListener("click",()=>window.print());
+ document.getElementById("download").addEventListener("click",()=>{const rows=[["KPI","January 2027 sample","February 2027 sample","March 2027 sample","Definition"],...names.map((n,k)=>[n,...[0,1,2].map(m=>get(k,m)),"See dashboard KPI definition"] )];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="fretwell_sample_marketing_kpis.csv";a.click();URL.revokeObjectURL(url)});
+ render();
+})();
+</script>
+</body></html>
