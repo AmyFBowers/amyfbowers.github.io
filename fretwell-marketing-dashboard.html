@@ -28,7 +28,7 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
 <section class="hero"><div class="wrap"><div class="eyebrow">Applied Portfolio Extension · Marketing Analytics</div><h1>Seven-KPI Marketing Measurement Dashboard</h1><p>A working reporting demonstration that follows the reader journey from search discovery and website engagement through email, social, book outcomes, and qualified professional inquiries.</p><div class="meta">Illustrative sample data · Not connected to Gary Fretwell’s accounts or reporting platforms</div></div></section>
 <main class="wrap">
 <div class="notice"><b>Important data note:</b> Every number in this dashboard is fictional sample data created to demonstrate reporting and analysis. It is not Gary’s actual traffic, subscriber count, engagement, book sales, royalties, or inquiries. The original capstone did not have access to private analytics or retailer reports. Replace sample values with verified exports before drawing business conclusions.</div>
-<div class="toolbar"><label>Reporting period <select id="period"><option value="0">January 2027 · Sample</option><option value="1">February 2027 · Sample</option><option value="2">March 2027 · Sample</option></select></label><div><button class="secondary" id="reset">Reset sample data</button> <button id="print">Print / Save PDF</button></div></div>
+<div class="toolbar"><label>Reporting period <select id="period"><option value="0">January 2027 · Sample</option><option value="1">February 2027 · Sample</option><option value="2">March 2027 · Sample</option></select></label><div><button class="secondary" id="reset">Reset sample data</button></div></div>
 <h2>Executive scorecard</h2><p class="sub">Seven KPIs from the original capstone. The selected month is compared with the preceding sample month.</p>
 <div class="cards" id="cards">
 <div class="card"><div class="kpi">1 · Organic search clicks</div><strong id="v0">—</strong><span class="trend" id="t0">—</span><small>Google Search Console</small></div>
@@ -73,7 +73,7 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
 <article><h3>Quarterly · 45–60 minutes</h3><p>Review channel contribution, reader engagement, book outcomes, inquiry quality, workload, and strategic fit. Decide what to keep, adjust, or stop.</p></article>
 <article><h3>Six- and twelve-month reviews</h3><p>Review progress against the baseline and agreed targets, including book sales and earnings, audience growth, useful content paths, and qualified professional opportunities.</p></article>
 </div>
-<div class="actions"><a href="fretwell.html">← Return to Fretwell Case Study</a><a class="secondary" href="fretwell-90-day-plan.html">90-Day Roadmap</a><button id="download">Download data as CSV</button><button id="print2">Print / Save PDF</button></div>
+<div class="actions"><a href="fretwell.html">← Return to Fretwell Case Study</a><a class="secondary" href="fretwell-90-day-plan.html">90-Day Roadmap</a> </div>
 </main><footer>© 2026 Amy Bowers · Functional marketing measurement portfolio demonstration</footer>
 <script>
 (function(){
@@ -98,8 +98,7 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
  }
  inputs.forEach(x=>x.addEventListener("input",render));document.getElementById("period").addEventListener("change",render);
  document.getElementById("reset").addEventListener("click",()=>{const defaults=[820,910,1040,74,88,103,12,18,15,3.8,4.2,4.5,460,520,610,36,42,48,126.4,151.2,178.6,2,3,2];inputs.forEach((x,i)=>x.value=defaults[i]);render()});
- document.getElementById("print").addEventListener("click",()=>window.print());document.getElementById("print2").addEventListener("click",()=>window.print());
- document.getElementById("download").addEventListener("click",()=>{const rows=[["KPI","January 2027 sample","February 2027 sample","March 2027 sample","Definition"],...names.map((n,k)=>[n,...[0,1,2].map(m=>get(k,m)),"See dashboard KPI definition"] )];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="fretwell_sample_marketing_kpis.csv";a.click();URL.revokeObjectURL(url)});
+  
  render();
 })();
 </script>
