@@ -37,7 +37,7 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
 <label for="price">List price per copy ($)</label><input id="price" type="number" min="0" step=".01" value="15">
 <label for="royalty">Royalty per copy ($)</label><input id="royalty" type="number" min="0" step=".01" value="4">
 <label for="organic">Organic / non-ad units per month</label><input id="organic" type="number" min="0" step="1" value="30">
-<label for="adunits">Ad-attributed units per month</label><input id="adunits" type="number" min="0" step="1" value="10">
+<label for="adunits">Amazon-attributed units per month</label><input id="adunits" type="number" min="0" step="1" value="10">
 <div class="hint">Use net royalty per unit after platform and printing deductions—not the book’s list price or gross revenue.</div>
 </div></section>
 <section class="panel"><h3>Marketing investment</h3><div class="fields">
@@ -49,7 +49,7 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
 <div class="hint">One-time implementation cost is allocated across the selected evaluation period for the total-period view.</div>
 </div></section>
 </div>
-<h2>Scenario results</h2><p class="sub">Calculations update when assumptions change. The ad-attributed sales figure is modeled separately from organic/non-ad sales; attribution is an input, not independently verified.</p>
+<h2>Scenario results</h2><p class="sub">Calculations update when assumptions change. Amazon-attributed book sales are modeled separately from organic/non-ad sales; attribution is an input, not independently verified. Meta spend is treated as a separate lead-generation cost, not as book-sale ad spend.</p>
 <div class="results">
 <div class="result"><span>Monthly total units</span><strong id="units">40</strong><small>Organic + ad-attributed</small></div>
 <div class="result"><span>Monthly royalties</span><strong id="royalties">$160</strong><small>Units × royalty per copy</small></div>
@@ -67,14 +67,14 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
 <div class="wfrow"><label>Meta ads</label><div class="track"><div class="fill cost" id="metabar"></div></div><b id="metabarval">$0</b></div>
 <div class="wfrow"><label>Tools / services</label><div class="track"><div class="fill cost" id="toolsbar"></div></div><b id="toolsbarval">$20</b></div>
 </div><div class="sub" style="margin-top:12px">Bars use a common dollar scale for this monthly view.</div></section>
-<section class="panel"><h3>Advertising economics</h3><div class="formula"><p><b>Break-even ACoS</b> = royalty per copy ÷ list price × 100.</p><p style="margin-top:8px"><b>Actual modeled ACoS</b> = ad spend ÷ (ad-attributed units × list price) × 100.</p><p style="margin-top:8px"><b>Ad contribution</b> = ad-attributed units × royalty per copy − ad spend.</p><p style="margin-top:8px">If actual ACoS exceeds break-even ACoS, the ad-attributed sales do not cover ad spend from royalties alone, before other overhead.</p></div><div class="callout" id="adreadout">—</div></section>
+<section class="panel"><h3>Advertising economics</h3><div class="formula"><p><b>Break-even ACoS</b> = royalty per copy ÷ list price × 100.</p><p style="margin-top:8px"><b>Actual modeled Amazon ACoS</b> = Amazon ad spend ÷ (Amazon-attributed units × list price) × 100. Meta lead-generation spend is excluded from ACoS and reviewed separately.</p><p style="margin-top:8px"><b>Ad contribution</b> = ad-attributed units × royalty per copy − ad spend.</p><p style="margin-top:8px">If actual ACoS exceeds break-even ACoS, the ad-attributed sales do not cover ad spend from royalties alone, before other overhead.</p></div><div class="callout" id="adreadout">—</div></section>
 </div>
 <h2>Scenario comparison</h2><p class="sub">Compare the three presets using the same financial formulas. Editing the inputs changes the selected scenario; use the preset buttons to restore an example.</p>
 <div class="tablebox"><table><thead><tr><th>Scenario</th><th>Monthly units</th><th>Monthly royalties</th><th>Monthly marketing &amp; tools</th><th>Monthly net after tools</th><th>Period net after one-time cost</th></tr></thead><tbody id="compare"></tbody></table></div>
 <h2>Planning guardrails</h2>
 <div class="grid">
 <div class="panel"><h3>Use title-level economics</h3><p class="sub">Calculate royalty per sale separately for each book and format. A paperback and ebook may have very different contribution margins. Use current KDP and retailer reports and include printing costs, marketplace, delivery fees, refunds, and price changes as applicable.</p></div>
-<div class="panel"><h3>Stage paid media</h3><p class="sub">The capstone recommends repairing website and book pathways and validating tracking before paid promotion. Amazon Sponsored Products was the first paid test, with an initial $100–$150 monthly range and expansion up to $300 only if results justify it. Meta was a later test after signup tracking and Amazon evaluation.</p></div>
+<div class="panel"><h3>Stage paid media</h3><p class="sub">The capstone recommends repairing website and book pathways and validating tracking before paid promotion. Amazon Sponsored Products was the first paid test, with an initial $100–$150 monthly range and expansion up to $300 only if results justify it. Meta was a later lead-generation test after signup tracking and Amazon evaluation. Assess it using cost per confirmed signup and subsequent engagement, not Amazon ACoS.</p></div>
 <div class="panel"><h3>Separate sales from attribution</h3><p class="sub">Do not assume all ad-attributed units are incremental. Compare retailer reports, organic trends, promotions, seasonality, and available attribution windows. Report attributed sales separately from total sales.</p></div>
 <div class="panel"><h3>Model cash costs and time</h3><p class="sub">This simplified model excludes labor, taxes, refunds, platform subscription changes, other overhead, and timing differences in royalty payments. Add these before treating the result as a business forecast.</p></div>
 </div>
@@ -92,14 +92,14 @@ footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-
  const money=v=>"$"+(Number.isFinite(v)?v:0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
  const num=v=>Math.round(v).toLocaleString();
  function values(){const o={};ids.forEach(id=>o[id]=Math.max(0,Number(document.getElementById(id).value)||0));o.months=Math.max(1,Math.min(36,Math.round(o.months)));return o}
- function calc(o){const units=o.organic+o.adunits,royalties=units*o.royalty,adSales=o.adunits*o.price,adSpend=o.amazon+o.meta,monthlyCosts=adSpend+o.tools,monthlyNet=royalties-monthlyCosts,periodNet=monthlyNet*o.months-o.oneoff,breakEvenAcos=o.price>0?o.royalty/o.price*100:0,acos=adSales>0?adSpend/adSales*100:(adSpend>0?Infinity:0),periodCosts=monthlyCosts*o.months+o.oneoff,breakUnits=o.royalty>0?Math.ceil(periodCosts/o.royalty):null;return{units,royalties,adSales,adSpend,monthlyCosts,monthlyNet,periodNet,breakEvenAcos,acos,breakUnits,periodCosts}}
+ function calc(o){const units=o.organic+o.adunits,royalties=units*o.royalty,amazonSales=o.adunits*o.price,adSpend=o.amazon+o.meta,monthlyCosts=adSpend+o.tools,monthlyNet=royalties-monthlyCosts,periodNet=monthlyNet*o.months-o.oneoff,breakEvenAcos=o.price>0?o.royalty/o.price*100:0,acos=amazonSales>0?o.amazon/amazonSales*100:(o.amazon>0?Infinity:0),periodCosts=monthlyCosts*o.months+o.oneoff,breakUnits=o.royalty>0?Math.ceil(periodCosts/o.royalty):null;return{units,royalties,amazonSales,adSpend,monthlyCosts,monthlyNet,periodNet,breakEvenAcos,acos,breakUnits,periodCosts}}
  function paint(){const o=values(),r=calc(o),set=(id,v)=>document.getElementById(id).textContent=v;
  set("units",num(r.units));set("royalties",money(r.royalties));set("beacos",r.breakEvenAcos.toFixed(1)+"%");set("acos",Number.isFinite(r.acos)?r.acos.toFixed(1)+"%":"N/A");set("contribution",money(o.adunits*o.royalty-r.adSpend));set("net",money(r.monthlyNet));set("periodnet",money(r.periodNet));set("breakunits",r.breakUnits===null?"N/A":num(r.breakUnits));
  const max=Math.max(r.royalties,r.adSpend,o.tools,1);[["roybar",r.royalties],["amazbar",o.amazon],["metabar",o.meta],["toolsbar",o.tools]].forEach(([id,v])=>document.getElementById(id).style.width=(v/max*100)+"%");
  set("roybarval",money(r.royalties));set("amazbarval",money(o.amazon));set("metabarval",money(o.meta));set("toolsbarval",money(o.tools));
  const read=document.getElementById("adreadout");
- if(o.adunits===0&&r.adSpend>0)read.textContent="No ad-attributed units are modeled while ad spend is present. ACoS cannot be calculated; the ad spend is not recovered in this scenario.";
- else if(r.adSpend===0)read.textContent="No paid media is included. This is an organic / owner-led planning case; ACoS is not applicable.";
+ if(o.adunits===0&&r.adSpend>0)read.textContent="No Amazon-attributed units are modeled while Amazon ad spend is present. Amazon ACoS cannot be calculated; the spend is not recovered in this scenario.";
+ else if(r.adSpend===0)read.textContent="No Amazon advertising is included. This is an organic / owner-led book-sales planning case; Amazon ACoS is not applicable.";
  else if(r.acos<=r.breakEvenAcos)read.textContent="Under these assumptions, modeled ad ACoS is at or below the royalty-based break-even threshold. This still excludes other overhead and does not prove the ads caused incremental sales.";
  else read.textContent="Under these assumptions, modeled ad ACoS is above the royalty-based break-even threshold. Ad-attributed royalties do not cover modeled ad spend before other costs.";
  renderCompare();
