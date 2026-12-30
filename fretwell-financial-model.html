@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive illustrative financial scenario model for book marketing economics, marketing costs, and advertising break-even, extending Amy Bowers' Gary Fretwell capstone.">
+<title>Financial Scenario Model | Gary Fretwell | Amy Bowers</title>
+<style>
+:root{--navy:#193149;--deep:#14283d;--gold:#c5a76a;--gold2:#dfc994;--cream:#f7f6f2;--ink:#293946;--muted:#697784;--line:#e1e3e3;--green:#32664f;--red:#9b4b40}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5;background:white}a{color:inherit;text-decoration:none}.wrap{width:min(94%,1180px);margin:auto}header{border-bottom:1px solid var(--line)}nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand,.back{color:var(--navy);font-weight:700}.back{font-size:.9rem}
+.hero{background:var(--navy);color:#fff;padding:48px 0}.eyebrow{color:var(--gold2);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:10px 0}.hero p{color:#e2e9ee;max-width:900px;margin:0}.meta{margin-top:17px;color:var(--gold2);font-size:.82rem;font-weight:700}
+main{padding:30px 0 60px}.notice{background:#f2efe7;border-left:4px solid var(--gold);padding:15px 18px;margin-bottom:20px;font-size:.9rem}.notice strong{color:var(--navy)}
+.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:18px 0}.toolbar button,.actions button,.actions a{font:inherit;border:0;border-radius:3px;background:var(--navy);color:white;padding:10px 14px;font-weight:700;cursor:pointer}.toolbar button.secondary,.actions a.secondary{background:#e9edf0;color:var(--navy)}
+h2{font-size:1.45rem;color:var(--navy);margin:32px 0 7px}.sub{color:var(--muted);font-size:.88rem;margin:0 0 15px}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.scenario{border:1px solid var(--line);border-radius:4px;padding:16px;background:white;cursor:pointer;text-align:left;color:var(--ink)}.scenario[aria-pressed="true"]{border:2px solid var(--navy);background:#f7f8fa;padding:15px}.scenario b{display:block;color:var(--navy);font-size:1rem}.scenario span{display:block;color:var(--muted);font-size:.8rem;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:4px;padding:18px;background:white}.panel h3{font-size:1rem;color:var(--navy);margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 130px;gap:9px 12px;align-items:center}.fields label{font-size:.83rem;color:#465560}.fields input{width:100%;padding:8px;border:1px solid #d7dfe3;border-radius:3px;font:inherit;color:var(--ink);text-align:right}.fields input:focus{outline:2px solid var(--gold);outline-offset:1px}.hint{font-size:.72rem;color:var(--muted);grid-column:1/-1;margin-top:-5px;margin-bottom:4px}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.result{border:1px solid var(--line);border-radius:4px;padding:15px;background:white}.result span{display:block;font-size:.69rem;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}.result strong{display:block;color:var(--navy);font-size:1.55rem;line-height:1.2;margin:7px 0 3px}.result small{color:var(--muted);font-size:.73rem}
+.waterfall{display:grid;gap:10px}.wfrow{display:grid;grid-template-columns:160px 1fr 95px;gap:10px;align-items:center;font-size:.82rem}.wfrow label{color:#52616c}.track{height:13px;background:#eef1f2;border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--navy);border-radius:8px;width:0}.fill.cost{background:#aeb8c0}.wfrow b{text-align:right;color:var(--navy)}
+.callout{background:#f2efe7;border-left:4px solid var(--gold);padding:15px 18px;margin:20px 0;font-size:.88rem}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:4px}table{width:100%;border-collapse:collapse;min-width:700px;font-size:.83rem}th{background:var(--navy);color:white;text-align:left;padding:11px}td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#faf9f6}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}
+.formula{background:var(--cream);padding:16px;border-radius:4px;font-size:.85rem;color:#52616c}.formula b{color:var(--navy)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.actions a{display:inline-block}
+footer{background:var(--deep);color:#dce2e8;text-align:center;padding:20px;font-size:.82rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}.scenarios{grid-template-columns:1fr}.hero{padding:40px 0}nav{padding:12px 0;align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.results{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr 110px}.wfrow{grid-template-columns:115px 1fr 78px;font-size:.75rem}}
+@media print{header,.toolbar,.scenarios,.actions{display:none!important}.hero{background:#fff;color:var(--navy);padding:20px 0}.hero p,.meta{color:#444}.wrap{width:100%}.panel,.result{break-inside:avoid}body{font-size:9pt}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">Amy Bowers · Portfolio</a><a class="back" href="fretwell.html">← Return to Fretwell Case Study</a></nav></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Applied Portfolio Extension · Financial Planning</div><h1>Book Marketing Financial Scenario Model</h1><p>An interactive planning model for book royalties, marketing costs, advertising efficiency, and break-even decisions—built around the financial questions identified in the Gary Fretwell capstone.</p><div class="meta">Illustrative scenarios · Editable assumptions · Not actual client financial data</div></div></section>
+<main class="wrap">
+<div class="notice"><strong>Data and scope:</strong> This is a planning simulation, not a forecast of Gary’s income or a statement of actual sales. All default sales volumes, costs, and royalties are illustrative assumptions. The capstone’s example of a $15 list price and $4 royalty is retained only as a clearly labeled teaching example. Actual royalty varies by title, format, marketplace, list price, delivery/printing costs, and current platform terms. Replace assumptions with verified title-level figures before making spending decisions.</div>
+<h2>Choose a planning scenario</h2><p class="sub">The presets demonstrate how different sales volumes and marketing investment levels affect the model. Select one, then edit the assumptions below.</p>
+<div class="scenarios"><button class="scenario" data-scenario="0" aria-pressed="true"><b>Conservative</b><span>Lower unit volume; minimal promotion; cautious spending.</span></button><button class="scenario" data-scenario="1" aria-pressed="false"><b>Planning case</b><span>Moderate unit volume; controlled marketing investment.</span></button><button class="scenario" data-scenario="2" aria-pressed="false"><b>Higher-response case</b><span>Higher volume and more promotion; not a prediction.</span></button></div>
+<h2>Editable assumptions</h2><p class="sub">Enter monthly assumptions for one illustrative title. For a real plan, duplicate the model by title and format because royalty and break-even economics differ.</p>
+<div class="grid">
+<section class="panel"><h3>Book economics</h3><div class="fields">
+<label for="price">List price per copy ($)</label><input id="price" type="number" min="0" step=".01" value="15">
+<label for="royalty">Royalty per copy ($)</label><input id="royalty" type="number" min="0" step=".01" value="4">
+<label for="organic">Organic / non-ad units per month</label><input id="organic" type="number" min="0" step="1" value="30">
+<label for="adunits">Ad-attributed units per month</label><input id="adunits" type="number" min="0" step="1" value="10">
+<div class="hint">Use net royalty per unit after platform and printing deductions—not the book’s list price or gross revenue.</div>
+</div></section>
+<section class="panel"><h3>Marketing investment</h3><div class="fields">
+<label for="amazon">Amazon ad spend per month ($)</label><input id="amazon" type="number" min="0" step=".01" value="150">
+<label for="meta">Meta ad spend per month ($)</label><input id="meta" type="number" min="0" step=".01" value="0">
+<label for="tools">Monthly tools / services ($)</label><input id="tools" type="number" min="0" step=".01" value="20">
+<label for="oneoff">One-time implementation cost ($)</label><input id="oneoff" type="number" min="0" step=".01" value="200">
+<label for="months">Months to evaluate</label><input id="months" type="number" min="1" max="36" step="1" value="3">
+<div class="hint">One-time implementation cost is allocated across the selected evaluation period for the total-period view.</div>
+</div></section>
+</div>
+<h2>Scenario results</h2><p class="sub">Calculations update when assumptions change. The ad-attributed sales figure is modeled separately from organic/non-ad sales; attribution is an input, not independently verified.</p>
+<div class="results">
+<div class="result"><span>Monthly total units</span><strong id="units">40</strong><small>Organic + ad-attributed</small></div>
+<div class="result"><span>Monthly royalties</span><strong id="royalties">$160</strong><small>Units × royalty per copy</small></div>
+<div class="result"><span>Break-even ACoS</span><strong id="beacos">26.7%</strong><small>Royalty ÷ list price</small></div>
+<div class="result"><span>Ad ACoS</span><strong id="acos">25.0%</strong><small>Ad spend ÷ ad-attributed sales</small></div>
+<div class="result"><span>Monthly contribution after ads</span><strong id="contribution">$0</strong><small>Royalties less monthly ad spend</small></div>
+<div class="result"><span>Monthly net after tools</span><strong id="net">$-20</strong><small>Before one-time implementation</small></div>
+<div class="result"><span>Period net after costs</span><strong id="periodnet">$-260</strong><small>Selected months + one-time cost</small></div>
+<div class="result"><span>Break-even total units</span><strong id="breakunits">93</strong><small>To cover modeled period costs</small></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<section class="panel"><h3>Monthly royalty and marketing cost profile</h3><div class="waterfall">
+<div class="wfrow"><label>Book royalties</label><div class="track"><div class="fill" id="roybar"></div></div><b id="roybarval">$160</b></div>
+<div class="wfrow"><label>Amazon ads</label><div class="track"><div class="fill cost" id="amazbar"></div></div><b id="amazbarval">$150</b></div>
+<div class="wfrow"><label>Meta ads</label><div class="track"><div class="fill cost" id="metabar"></div></div><b id="metabarval">$0</b></div>
+<div class="wfrow"><label>Tools / services</label><div class="track"><div class="fill cost" id="toolsbar"></div></div><b id="toolsbarval">$20</b></div>
+</div><div class="sub" style="margin-top:12px">Bars use a common dollar scale for this monthly view.</div></section>
+<section class="panel"><h3>Advertising economics</h3><div class="formula"><p><b>Break-even ACoS</b> = royalty per copy ÷ list price × 100.</p><p style="margin-top:8px"><b>Actual modeled ACoS</b> = ad spend ÷ (ad-attributed units × list price) × 100.</p><p style="margin-top:8px"><b>Ad contribution</b> = ad-attributed units × royalty per copy − ad spend.</p><p style="margin-top:8px">If actual ACoS exceeds break-even ACoS, the ad-attributed sales do not cover ad spend from royalties alone, before other overhead.</p></div><div class="callout" id="adreadout">—</div></section>
+</div>
+<h2>Scenario comparison</h2><p class="sub">Compare the three presets using the same financial formulas. Editing the inputs changes the selected scenario; use the preset buttons to restore an example.</p>
+<div class="tablebox"><table><thead><tr><th>Scenario</th><th>Monthly units</th><th>Monthly royalties</th><th>Monthly marketing &amp; tools</th><th>Monthly net after tools</th><th>Period net after one-time cost</th></tr></thead><tbody id="compare"></tbody></table></div>
+<h2>Planning guardrails</h2>
+<div class="grid">
+<div class="panel"><h3>Use title-level economics</h3><p class="sub">Calculate royalty per sale separately for each book and format. A paperback and ebook may have very different contribution margins. Use current KDP and retailer reports and include printing costs, marketplace, delivery fees, refunds, and price changes as applicable.</p></div>
+<div class="panel"><h3>Stage paid media</h3><p class="sub">The capstone recommends repairing website and book pathways and validating tracking before paid promotion. Amazon Sponsored Products was the first paid test, with an initial $100–$150 monthly range and expansion up to $300 only if results justify it. Meta was a later test after signup tracking and Amazon evaluation.</p></div>
+<div class="panel"><h3>Separate sales from attribution</h3><p class="sub">Do not assume all ad-attributed units are incremental. Compare retailer reports, organic trends, promotions, seasonality, and available attribution windows. Report attributed sales separately from total sales.</p></div>
+<div class="panel"><h3>Model cash costs and time</h3><p class="sub">This simplified model excludes labor, taxes, refunds, platform subscription changes, other overhead, and timing differences in royalty payments. Add these before treating the result as a business forecast.</p></div>
+</div>
+<div class="callout"><b>Interpretation:</b> Positive modeled net means the selected assumptions produce royalties above the costs included in this simplified model. It does not establish profit, cash flow, or causal marketing return. Negative modeled net is a signal to review the economics, assumptions, and test scope—not an automatic instruction to spend more.</div>
+<div class="actions"><a href="fretwell.html">← Return to Fretwell Case Study</a><a class="secondary" href="fretwell-marketing-dashboard.html">Marketing Dashboard</a><a class="secondary" href="fretwell-90-day-plan.html">90-Day Roadmap</a><button id="csv">Download scenario CSV</button><button id="print">Print / Save PDF</button></div>
+</main><footer>© 2026 Amy Bowers · Financial scenario planning demonstration</footer>
+<script>
+(function(){
+ const ids=["price","royalty","organic","adunits","amazon","meta","tools","oneoff","months"];
+ const presets=[
+ {price:15,royalty:4,organic:15,adunits:3,amazon:100,meta:0,tools:15,oneoff:150,months:3},
+ {price:15,royalty:4,organic:30,adunits:10,amazon:150,meta:0,tools:20,oneoff:200,months:3},
+ {price:15,royalty:4,organic:55,adunits:20,amazon:250,meta:50,tools:30,oneoff:300,months:3}
+ ];
+ const money=v=>"$"+(Number.isFinite(v)?v:0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ const num=v=>Math.round(v).toLocaleString();
+ function values(){const o={};ids.forEach(id=>o[id]=Math.max(0,Number(document.getElementById(id).value)||0));o.months=Math.max(1,Math.min(36,Math.round(o.months)));return o}
+ function calc(o){const units=o.organic+o.adunits,royalties=units*o.royalty,adSales=o.adunits*o.price,adSpend=o.amazon+o.meta,monthlyCosts=adSpend+o.tools,monthlyNet=royalties-monthlyCosts,periodNet=monthlyNet*o.months-o.oneoff,breakEvenAcos=o.price>0?o.royalty/o.price*100:0,acos=adSales>0?adSpend/adSales*100:(adSpend>0?Infinity:0),periodCosts=monthlyCosts*o.months+o.oneoff,breakUnits=o.royalty>0?Math.ceil(periodCosts/o.royalty):null;return{units,royalties,adSales,adSpend,monthlyCosts,monthlyNet,periodNet,breakEvenAcos,acos,breakUnits,periodCosts}}
+ function paint(){const o=values(),r=calc(o),set=(id,v)=>document.getElementById(id).textContent=v;
+ set("units",num(r.units));set("royalties",money(r.royalties));set("beacos",r.breakEvenAcos.toFixed(1)+"%");set("acos",Number.isFinite(r.acos)?r.acos.toFixed(1)+"%":"N/A");set("contribution",money(o.adunits*o.royalty-r.adSpend));set("net",money(r.monthlyNet));set("periodnet",money(r.periodNet));set("breakunits",r.breakUnits===null?"N/A":num(r.breakUnits));
+ const max=Math.max(r.royalties,r.adSpend,o.tools,1);[["roybar",r.royalties],["amazbar",o.amazon],["metabar",o.meta],["toolsbar",o.tools]].forEach(([id,v])=>document.getElementById(id).style.width=(v/max*100)+"%");
+ set("roybarval",money(r.royalties));set("amazbarval",money(o.amazon));set("metabarval",money(o.meta));set("toolsbarval",money(o.tools));
+ const read=document.getElementById("adreadout");
+ if(o.adunits===0&&r.adSpend>0)read.textContent="No ad-attributed units are modeled while ad spend is present. ACoS cannot be calculated; the ad spend is not recovered in this scenario.";
+ else if(r.adSpend===0)read.textContent="No paid media is included. This is an organic / owner-led planning case; ACoS is not applicable.";
+ else if(r.acos<=r.breakEvenAcos)read.textContent="Under these assumptions, modeled ad ACoS is at or below the royalty-based break-even threshold. This still excludes other overhead and does not prove the ads caused incremental sales.";
+ else read.textContent="Under these assumptions, modeled ad ACoS is above the royalty-based break-even threshold. Ad-attributed royalties do not cover modeled ad spend before other costs.";
+ renderCompare();
+ }
+ function renderCompare(){const body=document.getElementById("compare");body.innerHTML="";presets.forEach((p,i)=>{const r=calc(p),tr=document.createElement("tr");const vals=[["Conservative","Planning case","Higher-response case"][i],num(r.units),money(r.royalties),money(r.monthlyCosts),money(r.monthlyNet),money(r.periodNet)];vals.forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j===4||j===5)td.className=(j===4?r.monthlyNet:r.periodNet)>=0?"positive":"negative";tr.append(td)});body.append(tr)})}
+ document.querySelectorAll("[data-scenario]").forEach(btn=>btn.addEventListener("click",()=>{const p=presets[+btn.dataset.scenario];ids.forEach(id=>document.getElementById(id).value=p[id]);document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));paint()}));
+ ids.forEach(id=>document.getElementById(id).addEventListener("input",()=>{document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed","false"));paint()}));
+ document.getElementById("csv").addEventListener("click",()=>{const o=values(),r=calc(o),rows=[["Metric","Value","Unit / note"],["List price",o.price,"USD per copy"],["Royalty per copy",o.royalty,"USD per copy"],["Organic / non-ad units",o.organic,"units per month"],["Ad-attributed units",o.adunits,"units per month; assumption"],["Amazon ad spend",o.amazon,"USD per month"],["Meta ad spend",o.meta,"USD per month"],["Tools / services",o.tools,"USD per month"],["One-time implementation cost",o.oneoff,"USD"],["Evaluation period",o.months,"months"],["Monthly total units",r.units,"units"],["Monthly royalties",r.royalties,"USD"],["Break-even ACoS",r.breakEvenAcos,"percent"],["Modeled ad ACoS",Number.isFinite(r.acos)?r.acos:"N/A","percent"],["Monthly net after tools",r.monthlyNet,"USD"],["Period net after costs",r.periodNet,"USD"],["Break-even total units",r.breakUnits??"N/A","units"]];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="fretwell_financial_scenario_model.csv";a.click();URL.revokeObjectURL(url)});
+ document.getElementById("print").addEventListener("click",()=>window.print());paint();
+})();
+</script>
+</body></html>
