@@ -276,6 +276,15 @@
       color: var(--muted);
     }
 
+    .hero-links { margin: 8px 0 14px; }
+    .skill-evidence { margin: 34px 0 38px; }
+    .skill-evidence h3 { color: var(--navy); font-size: 1.18rem; margin-bottom: 8px; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .evidence-grid div { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 15px 17px; }
+    .evidence-grid strong, .evidence-grid span { display: block; }
+    .evidence-grid strong { color: var(--navy); font-size: .95rem; }
+    .evidence-grid span { color: var(--muted); font-size: .87rem; margin-top: 4px; }
+
     /* Skills */
 
     .skill-group {
@@ -378,7 +387,7 @@
         font-size: 1.7rem;
       }
 
-      .card-grid {
+      .card-grid, .evidence-grid {
         grid-template-columns: 1fr;
       }
 
@@ -419,7 +428,7 @@
     <h1>Business &amp; Marketing Professional</h1>
 
     <div class="hero-subtitle">
-      Connecting business strategy, marketing, and operations through practical problem-solving.
+      Connecting business strategy, digital marketing, and technology to improve business processes and customer experiences.
     </div>
 
     <p>
@@ -441,6 +450,11 @@
       automation, analytics, and AI-assisted business processes through
       hands-on projects and professional learning.
     </p>
+
+    <div class="project-links hero-links">
+      <a class="button" href="resume.html">View Résumé</a>
+      <a class="button" href="mailto:amyfbowers@gmail.com">Email Me</a>
+    </div>
 
     <div class="credentials">
       MS Digital Marketing &nbsp; | &nbsp;
@@ -605,6 +619,10 @@
             </p>
 
             <p>
+              <strong>Capabilities demonstrated:</strong> CRM data review, consent-aware eligibility rules, audience segmentation, campaign QA, operational reporting, and prototype workflow design.
+            </p>
+
+            <p>
               <strong>Tools:</strong> Excel, HTML, CSS, JavaScript, CSV
             </p>
 
@@ -625,6 +643,10 @@
               A strategic digital marketing project focused on audience
               development, publishing channels, book promotion, and an
               integrated marketing plan.
+            </p>
+
+            <p>
+              <strong>Capabilities demonstrated:</strong> Digital research, strategy development, implementation planning, KPI design, reporting, financial scenario modeling, and experimentation.
             </p>
 
             <p>
@@ -651,6 +673,19 @@
           Capabilities developed through formal education, hands-on projects,
           and continued professional learning.
         </p>
+
+        <div class="skill-evidence">
+          <h3>Skills in Practice</h3>
+          <p class="skill-note">Examples below connect capabilities to work shown in this portfolio.</p>
+          <div class="evidence-grid">
+            <div><strong>CRM data quality & segmentation</strong><span>Pinecrest Financial · Case study and workbench</span></div>
+            <div><strong>Campaign preparation & QA</strong><span>Pinecrest Financial · Interactive prototype</span></div>
+            <div><strong>Marketing strategy & research</strong><span>Gary Fretwell · Graduate capstone</span></div>
+            <div><strong>Project planning & coordination</strong><span>Gary Fretwell · 90-day roadmap and tracker</span></div>
+            <div><strong>Reporting & KPI measurement</strong><span>Gary Fretwell · Functional marketing dashboard</span></div>
+            <div><strong>Financial scenario modeling</strong><span>Gary Fretwell · Interactive financial model</span></div>
+          </div>
+        </div>
 
         <div class="skill-group">
           <h3>Business & Marketing</h3>
@@ -705,9 +740,8 @@
           marketing, organization, and practical problem-solving come together.
         </p>
 
-        <p class="contact-placeholder">
-          Contact information coming soon.
-        </p>
+        <p><a class="button" href="mailto:amyfbowers@gmail.com">amyfbowers@gmail.com</a></p>
+        <p class="contact-placeholder">Elba, Alabama · Open to remote opportunities</p>
       </div>
     </section>
 
