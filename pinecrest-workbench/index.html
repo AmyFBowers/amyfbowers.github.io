@@ -23,11 +23,11 @@ footer{text-align:center;padding:24px;color:#657381;font-size:.9rem}footer a.por
 <body>
 <header><h1>Pinecrest Financial</h1><p>Campaign Operations Workbench · Interactive Portfolio Demonstration</p></header>
 <main>
-<div class="notice"><strong>Portfolio prototype — fictional scenario.</strong> This tool reviews a synthetic CRM CSV and demonstrates simplified operational checks. It does not connect to a CRM, send email, store uploaded records, or provide legal/compliance approval. Data is processed locally in your browser.</div>
+<div class="notice"><strong>Portfolio prototype — fictional scenario.</strong> This tool reviews a synthetic CRM CSV and demonstrates simplified operational checks. It does not connect to a CRM, send email, store uploaded records, or provide legal/compliance approval. Data is processed locally in your browser.<p><strong>Start here:</strong> Select “Load fictional sample dataset” to explore the workflow without uploading a file. Then review eligibility, filter the audience, inspect contact records, and run the campaign quality checks.</p></div>
 <section>
 <h2>1 · Import a CRM export</h2>
 <label for="file">Choose a CSV file (75 records; required columns listed below)</label>
-<button id="demo" type="button">Load fictional sample dataset</button><p class="muted">You can load the built-in fictional sample, download that sample as a CSV, or select a CSV file from your computer.</p><input id="file" type="file" accept=".csv">
+<button id="demo" type="button">Load fictional sample dataset</button><p class="muted">Use the built-in fictional sample or select a compatible CSV file from your computer.</p><input id="file" type="file" accept=".csv">
 <p class="muted">Required columns: Contact ID, First Name, Email Address, State, Product Interest, Customer Status, Marketing Consent, Lead Source, Duplicate Group ID.</p>
 <div id="message" class="muted" aria-live="polite">Choose the sample dataset button or upload a CSV to begin.</div>
 </section>
